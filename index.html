@@ -1,0 +1,3719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILAEC - ENGLISH LANGUAGE CENTER | Aprende Inglés de Forma Personalizada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XD9VLLSGKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XD9VLLSGKL');
+</script>
+    <a href="ExamenUbicacion.html"></a>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d9dd8;
+            --secondary: #1a5f7a;
+            --accent: #0eb8e8;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #0d9dd8 0%, #1a5f7a 100%);
+            --gradient-light: linear-gradient(135deg, rgba(13, 157, 216, 0.1) 0%, rgba(26, 95, 122, 0.1) 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .loader-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            background: url('./assets/logo ilaec-8afa4742.png') center/contain no-repeat;
+        }
+
+        .logo-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: var(--gradient-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(13, 157, 216, 0.2), transparent);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(26, 95, 122, 0.2), transparent);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(13, 157, 216, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(13, 157, 216, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .hero-image {
+    position: relative;
+}
+
+.hero-image-placeholder {
+    width: 100%;
+    height: 500px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    box-shadow: 0 20px 60px rgba(255, 255, 255, 0);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%; /* Ajusta el tamaño del logo */
+    height: 100%;
+    background: url('./assets/imagen_menu_principal-9379d418.png') center/contain no-repeat;
+    transform: translate(-50%, -50%);
+}
+
+
+        @keyframes shimmer {
+            to { left: 100%; }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Modalidades Section */
+        .modalidades {
+            padding: 100px 5%;
+            background: var(--gradient-light);
+        }
+
+        .modalidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .modalidad-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .modalidad-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .modalidad-header {
+            background: var(--gradient);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .modalidad-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .modalidad-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .modalidad-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .modalidad-body {
+            padding: 30px;
+        }
+
+        .modalidad-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .modalidad-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            color: #64748b;
+        }
+
+        .modalidad-features li:last-child {
+            border-bottom: none;
+        }
+
+        .modalidad-features i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .modalidad-cta {
+            text-align: center;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 10px;
+            animation: progressAnimation 2s ease-out;
+        }
+
+        @keyframes progressAnimation {
+            from { width: 0; }
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Testimonios */
+        .testimonios {
+            padding: 100px 5%;
+            background: var(--gradient-light);
+        }
+
+        .testimonios-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonio-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonio-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 5rem;
+            color: rgba(13, 157, 216, 0.15);
+            font-family: Georgia, serif;
+        }
+
+        .testimonio-text {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonio-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #f59e0b;
+            margin-top: 10px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .director-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+
+        .director-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .director-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .director-info h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .director-info p {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 5%;
+            background: var(--gradient-light);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-item h3 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            color: #64748b;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .map-container {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 65px;
+            height: 65px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(13, 157, 216, 0.4);
+            transition: all 0.3s;
+            animation: pulse-chat 2s infinite;
+        }
+
+        @keyframes pulse-chat {
+            0%, 100% { box-shadow: 0 10px 30px rgba(13, 157, 216, 0.4); }
+            50% { box-shadow: 0 10px 40px rgba(13, 157, 216, 0.6), 0 0 0 15px rgba(13, 157, 216, 0.1); }
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            max-height: 500px;
+        }
+
+        .chat-box.active {
+            display: flex;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .chat-body {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-option {
+            background: var(--gradient-light);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .chat-option:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(13, 157, 216, 0.2), rgba(26, 95, 122, 0.2));
+        }
+
+        .chat-message {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #94a3b8;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                padding: 30px 0;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transition: 0.3s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-box {
+                width: calc(100vw - 40px);
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .modalidades-grid, .testimonios-slider {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Importance Banner */
+        .importance-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .importance-banner::before {
+            content: '🌍';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.08;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+        }
+
+        .importance-banner::after {
+            content: '🚀';
+            position: absolute;
+            font-size: 12rem;
+            opacity: 0.08;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%);
+        }
+
+        .importance-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .importance-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .importance-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .benefit-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .benefit-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .benefit-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Gallery */
+.gallery {
+    padding: 100px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 20px;
+    color: white;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+/* ✨ NUEVO → Para adaptar la imagen al recuadro */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+        /* Schedule */
+        .schedule {
+            padding: 100px 5%;
+            background: var(--gradient-light);
+        }
+
+        .schedule-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .schedule-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .schedule-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 120px;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .schedule-row:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        }
+
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-row.header {
+            background: var(--gradient);
+            color: white;
+            font-weight: bold;
+        }
+
+        .schedule-row.header:hover {
+            background: var(--gradient);
+        }
+
+        .schedule-day {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .schedule-time {
+            color: #64748b;
+        }
+
+        .schedule-status {
+            text-align: right;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-limited {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        /* Partners Section */
+        .partners {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.03) 0%, rgba(118, 75, 162, 0.03) 100%);
+            overflow: hidden;
+        }
+
+        .partners-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            padding: 20px;
+        }
+
+        .partner-bubble {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partner-bubble::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .partner-bubble:hover::before {
+            opacity: 0.1;
+        }
+
+        .partner-bubble:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(13, 157, 216, 0.25);
+        }
+
+        .partner-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 0.4s;
+            position: relative;
+            z-index: 1;
+            border: 4px solid transparent;
+        }
+
+        .partner-logo img {
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-light);
+    border-radius: 80%;
+    object-fit: contain;   /* Mantiene proporciones del logo */
+    object-position: center;
+    display: block;
+}
+
+        .partner-bubble:hover .partner-logo {
+            background: var(--gradient);
+            color: white;
+            transform: rotate(360deg) scale(1.1);
+            border-color: white;
+            border-radius: 80%;
+            box-shadow: 0 10px 30px rgba(13, 157, 216, 0.4);
+        }
+
+        .partner-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s;
+        }
+
+        .partner-bubble:hover .partner-name {
+            color: var(--primary);
+        }
+
+        .partner-description {
+            font-size: 0.9rem;
+            color: #64748b;
+            position: relative;
+            z-index: 1;
+        }
+
+        .partner-bubble::after {
+            content: '→';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--primary);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s;
+            z-index: 1;
+        }
+
+        .partner-bubble:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Animation for partners */
+        @keyframes float-partner {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .partner-bubble:nth-child(odd) {
+            animation: float-partner 3s ease-in-out infinite;
+        }
+
+        .partner-bubble:nth-child(even) {
+            animation: float-partner 3s ease-in-out infinite reverse;
+            animation-delay: 0.5s;
+        }
+
+        .partner-bubble:hover {
+            animation: none;
+        }
+
+        /* Responsive for partners */
+        @media (max-width: 768px) {
+            .partners-container {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 25px;
+            }
+
+            .partner-logo {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+
+            .partner-name {
+                font-size: 1rem;
+            }
+
+            .partner-description {
+                font-size: 0.85rem;
+            }
+        }
+        /* Promotion Banner */
+        .promo-banner {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            background: var(--gradient);
+            color: white;
+            padding: 15px 20px;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(13, 157, 216, 0.3);
+            transform: translateY(-100%);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .promo-banner.active {
+            transform: translateY(0);
+        }
+
+        .promo-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .promo-text {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .promo-icon {
+            font-size: 2rem;
+            animation: bounce-promo 1s infinite;
+        }
+
+        @keyframes bounce-promo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .promo-message {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .promo-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .promo-description {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .promo-cta {
+            background: white;
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .promo-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+        }
+
+        .promo-close {
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 5px 10px;
+            transition: transform 0.3s;
+            opacity: 0.8;
+        }
+
+        .promo-close:hover {
+            transform: rotate(90deg);
+            opacity: 1;
+        }
+
+        /* Adjust hero when promo is active */
+        .hero.promo-active {
+            margin-top: 150px;
+        }
+
+        /* Promotional Section */
+        .promo-section {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #0d9dd8 0%, #1a5f7a 100%);
+            position: relative;
+            overflow: hidden;
+            transition: opacity 0.5s, display 0.5s;
+        }
+
+        .promo-section::before {
+            content: '🎉';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: -50px;
+            right: -50px;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .promo-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .promo-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+        }
+
+        .promo-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff4757;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            animation: pulse-badge 2s infinite;
+            z-index: 1;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .promo-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .promo-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .promo-body {
+            padding: 30px;
+        }
+
+        .promo-card-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .promo-card-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .promo-price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .promo-old-price {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .promo-new-price {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .promo-discount {
+            background: #dcfce7;
+            color: #16a34a;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .promo-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .promo-features li {
+            padding: 8px 0;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .promo-features i {
+            color: #16a34a;
+        }
+
+        .promo-validity {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(13, 157, 216, 0.1), rgba(26, 95, 122, 0.1));
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .promo-validity-text {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .promo-countdown {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 5px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .countdown-expired {
+            color: #ef4444;
+            font-size: 1rem;
+        }
+
+        .countdown-unit {
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        .countdown-number {
+            background: var(--gradient);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 8px;
+            display: inline-block;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .countdown-label {
+            display: block;
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 3px;
+            font-weight: normal;
+        }
+
+        .promo-card-cta {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .promo-card-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(13, 157, 216, 0.4);
+        }
+
+        /* Toggle switch for admin */
+        .promo-admin-panel {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            z-index: 1001;
+            display: none;
+        }
+
+        .promo-admin-panel.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .promo-toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .promo-toggle-label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: 0.4s;
+            border-radius: 30px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: var(--gradient);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+       
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .promo-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .promo-text {
+                flex-direction: column;
+            }
+
+            .promo-grid {
+                grid-template-columns: 1fr;
+            }
+
+           
+
+            .promo-admin-panel {
+                right: 90px;
+                bottom: 100px;
+            }
+        }
+
+ .video-section {
+    padding: 40px 20px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* contenedor */
+.video-item {
+    position: relative;
+    border-radius: 16px;
+    background: #000; /* fondo para bandas si sobran */
+    overflow: hidden;
+    aspect-ratio: 16 / 9; /* mantiene proporción */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* VIDEO COMPLETO */
+.video-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 🔥 NO recorta */
+}
+
+/* Overlay */
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.1)
+    );
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.video-item {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
+
+.video-item video {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.video-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.video-controls button {
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    font-size: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+
+/* Responsive */
+@media (max-width: 900px) {
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.promo-toggle-container,
+.promo-admin-panel button {
+    display: none;
+}
+
+
+    </style>
+    </head>
+<body>
+    <div id="root"></div>
+    <script type="module" crossorigin src="main.jsx"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+  
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">ILAEC</div>
+            <div class="loader-text">Cargando tu futuro en inglés...</div>
+            <center>
+            <div class="loader-spinner"></div>
+            </center>
+        </div>
+    </div>
+    
+
+    <!-- Promo Banner (Top) -->
+    <div class="promo-banner" id="promoBanner">
+        <div class="promo-content">
+            <div class="promo-text">
+                <div class="promo-icon">🎉</div>
+                <div class="promo-message">
+                    <div class="promo-title">¡Oferta Especial de Apertura!</div>
+                    <div class="promo-description">25% de descuento en tu primer mes - <span id="topBannerCountdown" style="font-weight: bold;"></span></div>
+                </div>
+            </div>
+            <a href="#promociones" class="promo-cta">Ver Promoción</a>
+            <div class="promo-close" id="promoClose">&times;</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <div class="logo-image"></div>
+                <span class="logo-text">ILAEC</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#promociones">Promociones</a></li>
+                <li><a href="#modalidades">Modalidades</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Aprende Inglés <span class="highlight">a tu Ritmo</span></h1>
+                <p>Clases presenciales, híbridas y online con grupos reducidos. Tu éxito es nuestra misión.</p>
+                <div class="cta-buttons">
+                    <a href="ExamenUbicacion.html" class="btn btn-primary">Examen de Ubicación IA</a>
+                    <a href="#contacto" class="btn btn-secondary">Contáctanos</a>
+                </div>
+                <!--<div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Estudiantes Graduados</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Tasa de Éxito</div>
+                    </div>
+                </div>-->
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Section -->
+    <section class="promo-section scroll-reveal" id="promociones">
+        <div class="section-title" style="color: white;">
+            <h2>🎉 Promociones Especiales 🎉</h2>
+            <p style="opacity: 0.95;">Aprovecha nuestras ofertas por tiempo limitado</p>
+        </div>
+        <div class="promo-grid">
+            <div class="promo-card">
+                <div class="promo-badge">-25% OFF</div>
+                <div class="promo-image">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="promo-body">
+                    <h3 class="promo-card-title">Promoción Primer Mes</h3>
+                    <p class="promo-card-description">Inscríbete ahora y obtén un 25% de descuento en tu primer mes de clases. ¡No dejes pasar esta oportunidad!</p>
+                    
+                    <div class="promo-price">
+                        <span class="promo-old-price">$1,200</span>
+                        <span class="promo-new-price">$900</span>
+                        <span class="promo-discount">Ahorra $300</span>
+                    </div>
+
+                    <ul class="promo-features">
+                        <li><i class="fas fa-check-circle"></i> Material incluido gratis.</li>
+                        <li><i class="fas fa-check-circle"></i> Examen de ubicación sin costo.</li>
+                        <li><i class="fas fa-check-circle"></i> Acceso a plataforma digital.</li>
+                        <li><i class="fas fa-check-circle"></i> Primera clase de prueba.</li>
+                    </ul>
+
+                    <div class="promo-validity">
+                        <div class="promo-validity-text">⏰ Oferta termina en:</div>
+                        <div class="promo-countdown" id="countdown1"></div>
+                    </div>
+
+                    <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20mi%20plan%20personalizado"  class="promo-card-cta">Aprovechar oferta</a>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div class="promo-badge">2x1</div>
+                <div class="promo-image">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="promo-body">
+                    <h3 class="promo-card-title">Promo Amigo</h3>
+                    <p class="promo-card-description">Trae a un amigo y ambos reciben 2 meses por el precio de 1. ¡Aprendan inglés juntos y ahorren!</p>
+                    
+                    <div class="promo-price">
+                        <span class="promo-old-price">$2,400</span>
+                        <span class="promo-new-price">$1,200</span>
+                        <span class="promo-discount">50% OFF</span>
+                    </div>
+
+                    <ul class="promo-features">
+                        <li><i class="fas fa-check-circle"></i> 2 meses de clases.</li>
+                        <li><i class="fas fa-check-circle"></i> Para ti y tu amigo.</li>
+                        <li><i class="fas fa-check-circle"></i> Grupos flexibles.</li>
+                        <li><i class="fas fa-check-circle"></i> Certificado incluido.</li>
+                    </ul>
+
+                    <div class="promo-validity">
+                        <div class="promo-validity-text">⏰ Oferta termina en:</div>
+                        <div class="promo-countdown" id="countdown2"></div>
+                    </div>
+
+                    <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20la%20oferta%20del%20plan%20amigo"  class="promo-card-cta">Aprovechar oferta</a>
+                </div>
+            </div>
+
+            <div class="promo-card">
+                <div class="promo-badge">NUEVO</div>
+                <div class="promo-image">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="promo-body">
+                    <h3 class="promo-card-title">Pack Intensivo</h3>
+                    <p class="promo-card-description">3 meses de clases intensivas con certificación TOEFL incluida. Ideal para quienes necesitan resultados rápidos.</p>
+                    
+                    <div class="promo-price">
+                        <span class="promo-old-price">$4,500</span>
+                        <span class="promo-new-price">$3,500</span>
+                        <span class="promo-discount">-$1,000</span>
+                    </div>
+
+                    <ul class="promo-features">
+                        <li><i class="fas fa-check-circle"></i> 3 meses completos.</li>
+                        <li><i class="fas fa-check-circle"></i> Preparación TOEFL.</li>
+                        <li><i class="fas fa-check-circle"></i> Clases 5 días/semana.</li>
+                        <li><i class="fas fa-check-circle"></i> Certificado internacional.</li>
+                    </ul>
+
+                    <div class="promo-validity">
+                        <div class="promo-validity-text">⏰ Oferta termina en:</div>
+                        <div class="promo-countdown" id="countdown3"></div>
+                    </div>
+
+                    <center>
+                    <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20la%20oferta%20del%20plan%20intesivo"  class="promo-card-cta">Aprovechar oferta</a>
+                    </center>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--PARTE DONDE VA A IR EL BOT INCLUIDO-->
+
+    <!-- NOTA: Este es el código completo de la v35 + ILABOT integrado -->
+<!-- Solo agregué las 3 integraciones del chatbot sin modificar nada más -->
+
+<!-- INSTRUCCIONES PARA AGREGAR ILABOT: -->
+
+<!-- 1. En el <head>, después de las fuentes, agrega: -->
+<!--
+<style>
+/* Estilos de ILABOT ya incluidos en el CSS principal */
+</style>
+-->
+
+<!-- 2. Después del </header>, agrega esta sección ILABOT completa: -->
+
+<section class="ilabot-hero-section scroll-reveal" id="ilabot" style="padding: 100px 5%; background: linear-gradient(135deg, #0d9dd8 0%, #1a5f7a 100%); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50px; right: -50px; opacity: 0.05; animation: rotate 30s linear infinite;">
+  <img src="./assets/ILABOT2-e2da846e.png" alt="Logo" style="width: 300px; height: auto;">
+</div>
+
+    
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+        <div style="color: white;">
+            <h2 style="font-size: 3rem; margin-bottom: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px;">
+  <img src="./assets/ILABOT2-e2da846e.png" alt="ILABOT" style="width: 80px; height: auto;">
+  Conoce ILABOT
+</h2>
+
+            <p style="font-size: 1.3rem; margin-bottom: 30px; opacity: 0.95;">Tu Asistente Personal de Inglés con Inteligencia Artificial</p>
+            
+            <ul style="list-style: none; margin-bottom: 30px;">
+                <li style="padding: 15px 0; display: flex; align-items: center; gap: 15px; font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                    <i class="fas fa-comments" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;"></i>
+                    <span>Conversaciones en inglés 24/7 en tiempo real</span>
+                </li>
+                <li style="padding: 15px 0; display: flex; align-items: center; gap: 15px; font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                    <i class="fas fa-spell-check" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;"></i>
+                    <span>Corrección instantánea de gramática y pronunciación</span>
+                </li>
+                <li style="padding: 15px 0; display: flex; align-items: center; gap: 15px; font-size: 1.1rem;">
+                    <i class="fas fa-microphone" style="width: 30px; height: 30px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;"></i>
+                    <span>Practica listening y speaking con IA</span>
+                </li>
+            </ul>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 20px; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 5px;">98%</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Precisión</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 20px; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 5px;">24/7</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Disponible</div>
+                </div>
+                <!--<div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 20px; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; margin-bottom: 5px;">500+</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Usuarios</div>
+                </div>-->
+            </div>
+
+             <!-- Tu botón apunta a /bot -->
+  <a href="/bot.html" target="_blank"
+     style="display: inline-flex; align-items: center; gap: 12px; padding: 18px 40px; background: white; color: #0d9dd8; border-radius: 50px; text-decoration: none; font-size: 1.2rem; font-weight: bold; transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.3);"
+     onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 12px 35px rgba(0,0,0,0.4)';"
+     onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.3)';">
+     <img src="./assets/ILABOT2-e2da846e.png" alt="ILABOT" style="width: 40px; height: auto;">
+     Empezar a Conversar Ahora
+  </a>
+
+        </div>
+
+        <div style="position: relative; display: flex; align-items: center; justify-content: center;">
+  <div style="width: 400px; height: 400px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 80px rgba(0,0,0,0.3); position: relative; animation: float 4s ease-in-out infinite;">
+    
+    <!-- Imagen centrada dentro del círculo -->
+    <img src="./assets/ILABOT2-e2da846e.png" alt="ILABOT" 
+         style="position: absolute; top: 48%; left: 54%; transform: translate(-50%, -50%); width: 85%; height: 85%; object-fit: contain;">
+  
+  </div>
+</div>
+    </div>
+</section>
+
+<!-- 3. Agrega el widget flotante antes de cerrar </body>: -->
+
+<div style="position: fixed; bottom: 110px; right: 30px; z-index: 999; animation: float 3s ease-in-out infinite;">
+    <div style="position: absolute; right: 85px; top: 50%; transform: translateY(-50%); background: white; padding: 12px 60px; border-radius: 15px; box-shadow: 0 5px 3px rgba(0,0,0,0.15); white-space: nowrap; opacity: 0; pointer-events: none; transition: all 0.3s; font-weight: 600; color: #1e293b;" class="chatbot-tooltip">
+        💬 ¡Chatea con ILABOT!
+    </div>
+    <div style="position: absolute; right: 85px; top: 50%; transform: translateY(-50%); background: white; padding: 12px 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); font-weight: 600; color: #1e293b;">
+        <div style="position: absolute; right: -8px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 8px solid white;"></div>
+    </div>
+    <a href="/bot.html" target="_blank" style="width: 80px; height: 80px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 40px rgba(13, 157, 216, 0.5); transition: all 0.3s; text-decoration: none; position: relative;">
+        <div style="position: absolute; width: 100%; height: 100%; border-radius: 50%; background: #0d9dd8; opacity: 0.6; animation: pulse-ring 2s infinite;"></div>
+        <div style="position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; animation: bounce 2s infinite; z-index: 1;">AI</div>
+        <img src="./assets/ILABOT2-e2da846e.png" alt="ILABOT" style="width: 70px; height: 70px; object-fit: contain; position: relative; z-index: 1;">
+    </a>
+</div>
+
+<!-- 5. Agrega estos estilos en el <head> o en tu archivo CSS: -->
+<style>
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Efecto hover para el widget flotante */
+div[style*="bottom: 110px"]:hover .chatbot-tooltip {
+    opacity: 1 !important;
+    right: 90px !important;
+}
+
+/* Responsive para ILABOT */
+@media (max-width: 968px) {
+    section[id="ilabot"] > div {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+    }
+    
+    section[id="ilabot"] h2 {
+        font-size: 2.5rem !important;
+    }
+    
+    section[id="ilabot"] img {
+        width: 300px !important;
+        height: 300px !important;
+    }
+    
+    div[style*="bottom: 110px"] {
+        bottom: 90px !important;
+        right: 20px !important;
+    }
+}
+</style>
+
+<!-- NOTAS IMPORTANTES: -->
+<!-- 
+1. Reemplaza "https://tu-chatbot-url.com" con la URL real de tu chatbot (aparece 2 veces)
+2. La imagen del bot ya está configurada con la URL que subiste
+3. El widget flotante usa la misma imagen
+4. Todo está optimizado para máxima conversión
+5. El código es responsive y funciona en todos los dispositivos
+-->
+
+<!-- PARA IMPLEMENTAR: -->
+<!--
+1. Copia TODO el código HTML de tu página actual (el documento que te pasé)
+2. Agrega la opción "ILABOT 🤖" en tu menú de navegación
+3. Inserta la sección ILABOT completa DESPUÉS de las promociones
+4. Agrega el widget flotante ANTES de cerrar </body>
+5. Agrega los estilos CSS en tu <head>
+6. Reemplaza las 2 URLs del chatbot
+7. ¡Listo! Todo funcionará perfectamente
+-->
+    <!--FINALIZACION DEL BOT-->
+
+    <!-- Importance Banner -->
+    <section class="importance-banner">
+        <div class="importance-content">
+            <h2>¿Por Qué Aprender Inglés Es Esencial Hoy?</h2>
+            <p>En un mundo globalizado y digital, el inglés no es solo un idioma, es la llave que abre puertas a oportunidades ilimitadas en educación, carrera profesional y conexiones internacionales.</p>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-briefcase"></i>
+                    <h4>Mejores Oportunidades</h4>
+                    <p>Accede a empleos mejor remunerados</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-globe-americas"></i>
+                    <h4>Conexión Global</h4>
+                    <p>Comunícate con todo el mundo</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Crecimiento Personal</h4>
+                    <p>Expande tu conocimiento</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-university"></i>
+                    <h4>Educación Superior</h4>
+                    <p>Estudia en universidades top</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features scroll-reveal">
+        <div class="section-title">
+            <h2>¿Por Qué Elegir ILAEC?</h2>
+            <p>Somos diferentes porque nos enfocamos en tu éxito individual</p>
+            <p>Además de contar con metodología ILAEC: enfoque práctico en vocabulario y pronunciación, gramática y speaking en contextos reales</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Grupos Reducidos</h3>
+                <p>Clases en grupos pequeños, medianos o 1:1 para un aprendizaje efectivo.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                <h3>Examen con IA</h3>
+                <p>Evaluación instantánea de tu nivel mediante inteligencia artificial para ubicarte en el grupo perfecto, además incluimos un examen Oxford al finalizar el curso con valor curricular.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>Clases Flexibles</h3>
+                <p>Presencial, híbrido u online. Tú decides cómo y dónde aprender según tu estilo de vida.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                <h3>Convenios institucionales</h3>
+                <p>Contamos con convenios institucionales y opciones para reponer clases o recibir tutorias extra.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3>Horarios Flexibles</h3>
+                <p>Múltiples horarios disponibles de lunes a sábado para adaptarnos a tu agenda.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-book"></i></div>
+                <h3>Libro interactivo 24/7</h3>
+                <p>Incluye un libro interactivo 24/7, club de conversacion y talleres.</p>
+            </div>
+            <div class ="feature-card">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>Atención personalizada</h3>
+                <p>Nuestro enfoque es que aprendas, por eso tenemos atención personalizada con ritmos y necesidades adaptadas para tu aprendizaje.</p>
+            </div>
+            <div class ="feature-card">
+                <div class="feature-icon"><i class="fas fa-file contract"></i></div>
+                <h3>Sin contratos forzosos</h3>
+                <p>Con nosotros no tendrá contratos forzosos ni cuotas excesivas.</p>
+            </div>
+            <div class ="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                <h3>Profesores capacitados</h3>
+                <p>Contamos con profesores con nivel C1 o superior, además cuentan con certificaciones de prestigio</p>
+            </div>
+        </div>
+    </section>
+    
+   <!-- SECCIÓN CERTIFICACIONES -->
+<section class="relative py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <!-- TÍTULO -->
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-800">
+            Certificaciones que respaldan tu aprendizaje
+        </h2>
+        <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+            Avalamos tu formación con certificaciones reconocidas a nivel nacional e internacional.
+            Mejora tu perfil académico y profesional con respaldo oficial.
+        </p>
+
+        <!-- GRID DE LOGOS -->
+        <div class="mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10 place-items-center">
+
+            <!-- CARD -->
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="TOEFL-iTP.png" class="h-20 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="TOEFL ITP">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="OXFORD.jpg" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="Oxford">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="CAMBRIDGE.png" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="Cambridge">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="cenni3.png" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="CENNI">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="GLOBAL.png" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="Global">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="MICROSOFT.png" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="Microsoft">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="APPDEV.png" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="App Development">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="UNITY.jpg" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="Unity">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="AUTODESK.jpg" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="Autodesk">
+            </div>
+
+            <div class="group bg-white rounded-2xl shadow-lg p-8 flex items-center justify-center
+                        hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img src="ADOBE.png" class="h-30 max-w-full object-contain grayscale group-hover:grayscale-0 transition" alt="Adobe">
+            </div>
+
+        </div>
+
+        <!-- CTA (MISMO ESTILO DEL HERO) -->
+        <div class="mt-20">
+            <a href="https://wa.me/52phone number?text=Hola%20👋,%20quiero%20información%20sobre%20las%20certificaciones."
+               target="_blank"
+               class="btn btn-primary">
+                Pregunta por nuestras certificaciones
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+    <!-- Modalidades Section -->
+    <section class="modalidades scroll-reveal" id="modalidades">
+        <div class="section-title">
+            <h2>Nuestras Modalidades</h2>
+            <p>Encuentra la opción perfecta para ti</p>
+        </div>
+        <div class="modalidades-grid">
+            <div class="modalidad-card">
+                <div class="modalidad-header">
+                    <div class="modalidad-icon"><i class="fas fa-school"></i></div>
+                    <h3>CLASES GRUPALES</h3>
+                    <p>Programa completo (4 módulos)</p>
+                    <div class="modalidad-price">$1,222<span style="font-size: 1rem;"> mxn</span></div>
+                    <p>a pagos diferidos</p>
+                </div>
+                <div class="modalidad-body">
+                    <ul class="modalidad-features">
+                        <li><i class="fas fa-check"></i> 📚 Curso completo de 16 meses</li>
+                        <li><i class="fas fa-check"></i> 🗣 3 meses de Club de Conversación GRATIS</li>
+                        <li><i class="fas fa-check"></i> 🎓 Valor curricular y seguimiento personalizado</li>
+                        <li><i class="fas fa-check"></i> 🏫 Talleres incluidos</li>
+                        <li><i class="fas fa-check"></i> ⏱ Hasta 6 horas de aprendizaje por semana combinando clases grupales, tutorías, talleres y club, como beneficio adicional</li>
+                        <li><i class="fas fa-check"></i> 📝 Método ILAEC: Learn • Speak • Apply</li>
+                        <li><i class="fas fa-check"></i> 💻 Plataforma para practicar desde casa</li>
+                        <li><i class="fas fa-check"></i> 📱 Material digital interactivo</li>
+                        <li><i class="fas fa-check"></i> 🎥 Clases grabadas disponibles para adultos</li>
+                        <li><i class="fas fa-check"></i> 🌐 Flexibilidad híbrida: presencial o en línea</li>
+                        <li><i class="fas fa-check"></i> 🎁 Regalos por nivel</li>
+                        <li><i class="fas fa-check"></i> 👥 Grupos reducidos y ambiente profesional</li>
+                    </ul>
+                    <div class="modalidad-cta">
+                        <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20mi%20plan%20grupal"  class="btn btn-primary">Inscríbete Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modalidad-card">
+                <div class="modalidad-header">
+                    <div class="modalidad-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Individual</h3>
+                    <p>Precio por hora de clases</p>
+                    <div class="modalidad-price">$300<span style="font-size: 1rem;"> mxn</span></div>
+                    <p>por sesión</p>
+                </div>
+                <div class="modalidad-body">
+                    <ul class="modalidad-features">
+                        <li><i class="fas fa-check"></i> 🏃‍♂ Clases 100% personalizadas a tu ritmo</li>
+                        <li><i class="fas fa-check"></i> ⚡ Avance acelerado</li>
+                        <li><i class="fas fa-check"></i> ⏰ Horarios flexibles y seguimiento uno a uno</li>
+                        <li><i class="fas fa-check"></i> ⏱ Hasta 6 horas de aprendizaje por semana combinando clases grupales, tutorías, talleres y club, como beneficio adicional</li>
+                        <li><i class="fas fa-check"></i> 📝 Método ILAEC: Learn • Speak • Apply</li>
+                        <li><i class="fas fa-check"></i> 💻 Plataforma para practicar desde casa</li>
+                        <li><i class="fas fa-check"></i> 📱 Material digital interactivo + acceso a ILABOT</li>
+                        <li><i class="fas fa-check"></i> 🎓 Valor curricular</li>
+                        <li><i class="fas fa-check"></i> 🎯 Opción de enfoque en inglés de negocios, entrevistas, certificaciones, viajes u objetivos especializados</li>
+                    </ul>
+                    <div class="modalidad-cta">
+                        <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20mi%20plan%20individual"  class="btn btn-primary">Inscríbete Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modalidad-card">
+                <div class="modalidad-header">
+                    <div class="modalidad-icon"><i class="fas fa-laptop"></i></div>
+                    <h3>SEMI-PERSONALIZADO</h3>
+                    <p>grupos reducidos de 2 - 4 personas</p>
+                    <div class="modalidad-price">$2,500<span style="font-size: 1rem;">/mes</span></div>
+                </div>
+                <div class="modalidad-body">
+                    <ul class="modalidad-features">
+                        <li><i class="fas fa-check"></i> 👭 Amigos, familiares o compañeros que quieran aprender juntos</li>
+                        <li><i class="fas fa-check"></i> 🏢 Equipos que buscan un plan especializado</li>
+                        <li><i class="fas fa-check"></i> 🎯 Objetivos específicos a nivel profesional o académico</li>
+                        <li><i class="fas fa-check"></i> 👥 Atención cercana en grupo reducido</li>
+                        <li><i class="fas fa-check"></i> 📌 Clases adaptadas a metas comunes</li>
+                        <li><i class="fas fa-check"></i> 🎯 Opción de enfoque en inglés de negocios, entrevistas, certificaciones, viajes u objetivos especializados</li>
+                        <li><i class="fas fa-check"></i> 🏫 Tutorías programables</li>
+                        <li><i class="fas fa-check"></i> 🗣 Talleres y club de conversación</li>
+                        <li><i class="fas fa-check"></i> 📝 Método ILAEC</li>
+                        <li><i class="fas fa-check"></i> 💻 Plataforma para practicar desde casa</li>
+                        <li><i class="fas fa-check"></i> 📱 Material digital interactivo</li>
+                        <li><i class="fas fa-check"></i> 🎓 Valor curricular</li>
+
+                    </ul>
+                    <div class="modalidad-cta">
+                        <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20mi%20plan%20semi-personalizado"  class="btn btn-primary">Inscríbete Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modalidad-card">
+                <div class="modalidad-header">
+                    <div class="modalidad-icon"><i class="fas fa-user"></i></div>
+                    <h3>Club de Conversación</h3>
+                    <div class="modalidad-price">$300<span style="font-size: 1rem;">/por taller</span></div>
+                    <div class="modalidad-price">$900<span style="font-size: 1rem;">/mes</span></div>
+                </div>
+                <div class="modalidad-body">
+                    <ul class="modalidad-features">
+                        <li><i class="fas fa-check"></i> 🗣 Sesiones de conversación en grupos pequeños</li>
+                        <li><i class="fas fa-check"></i> 🏫 Talleres prácticos y temáticos cada mes</li>
+                        <li><i class="fas fa-check"></i> 🌍 Práctica en contextos reales</li>
+                        <li><i class="fas fa-check"></i> 💻 Plataforma para practicar desde casa</li>
+                        <li><i class="fas fa-check"></i> 📱 Material digital interactivo</li>
+                        <li><i class="fas fa-check"></i> 👨‍🏫 Acompañamiento de profesores certificados</li>
+                        <li><i class="fas fa-check"></i> 🔄 Flexibilidad: participa en un taller o suscríbete a la mensualidad</li>
+                        <li><i class="fas fa-check"></i> 🏃‍♀ Mejorar fluidez</li>
+                        <li><i class="fas fa-check"></i> 🔄 Practicar inglés constante</li>
+                        <li><i class="fas fa-check"></i> 🎉 Disfrutar actividades dinámicas</li>
+                        <li><i class="fas fa-check"></i> 🌟 Complementar tu aprendizaje con experiencias reales</li>
+                    </ul>
+                    <div class="modalidad-cta">
+                        <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20participar"  class="btn btn-primary">Inscríbete Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+            <div class="modalidad-card">
+                <div class="modalidad-header">
+                    <div class="modalidad-icon"><i class="fas fa-book"></i></div>
+                    <h3>COTIZA TU PLAN</h3>
+                    <p>ILAEC es la escuela más completa de la región; el único programa que combina tutorías, talleres, plataformas, club de conversación y acompañamiento por el mismo precio</p>
+                    <div class="modalidad-price">planes flexibles desde $850 MXN</div>
+                </div>
+                <div class="modalidad-body">
+                    <ul class="modalidad-features">
+                        <li><i class="fas fa-check"></i> Escríbenos y te ayudamos a armar el plan que mejor se adapte a tus objetivos y horarios</li>
+                    </ul>
+                    <div class="modalidad-cta">
+                        <a href="https://wa.me/52phone number?text=Hola%2C%20quiero%20mi%20plan%20personalizado"  class="btn btn-primary">Contáctanos para tu plan personalizado aquí</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Testimonios -->
+    <section class="testimonios scroll-reveal" id="testimonios">
+        <div class="section-title">
+            <h2>Lo Que Dicen Nuestros Estudiantes</h2>
+            <p>Historias reales de éxito</p>
+           <p>En ILAEC nos comprometemos con la calidad en cada clase y con el logro real de los objetivos de nuestros alumnos. 
+            Por eso, trabajamos día a día para mejorar nuestros métodos, materiales y atención personalizada.
+
+Esa dedicación se refleja en las excelentes recomendaciones y opiniones que recibimos constantemente de quienes confían en nosotros.
+        </div>
+        <div class="testimonios-slider">
+            <div class="testimonio-card">
+                <p class="testimonio-text">ILAEC ha sido la escuela de inglés donde he visto más avance tanto mío como de mis hijos y sobrina. Por eso la recomiendo ampliamente. La teacher Stephanie tiene un muy buen acento, y eso ayuda a mejorar mucho tu inglés, también te da fuentes de apoyo donde he mejorado mucho más. ¡Muy recomendable!</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">ME</div>
+                    <div class="author-info">
+                        <h4>Maricarmen Esquivel</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonio-card">
+                <p class="testimonio-text">Las clases son dinámicas, los costos son accesibles y la maestra es súper atenta. He notado mejorías tanto en gramática como en expresión oral. Muy recomendable 😉</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">AS</div>
+                    <div class="author-info">
+                        <h4>Ana Sanchez</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonio-card">
+                <p class="testimonio-text">Excelente oportunidad para aprender el dominio de otro idioma, clases personalizadas, con la debida atención y resolución de dudas garantizada.</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">KF</div>
+                    <div class="author-info">
+                        <h4>Kike Farias</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+        <div class="testimonio-card">
+                <p class="testimonio-text">Las clases son dinámicas y muy fáciles de entender. La verdad sí he mejorado mucho en mi inglés en poco tiempo, ahora entiendo rápido las conversaciones y los textos ya son muy fáciles de leer. Se me hacen clases muy útiles y la verdad que las recomiendo mucho. Además, refuerzas tus conocimientos haciendo actividades. Mi favorita es un tríptico en donde eres guía de turismo. También hay exámenes después del proyecto y con todas esas actividades he aprendido muchas cosas rápido y fácil.</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">JO</div>
+                    <div class="author-info">
+                        <h4>Javier Orozco</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+    <div class="testimonio-card">
+                <p class="testimonio-text">Soy maestra de inglés, tengo mi propia academia y he tenido la oportunidad de colaborar con este English Center y mi experiencia ha sido excelente. 
+                    Me han proporcionado materiales de gran calidad, avalados por universidades de renombre, lo cual ha enriquecido enormemente mi práctica docente.
+                     El contenido es claro, estructurado y muy útil para trabajar con distintos niveles, sin complicaciones ni falta de apoyo. Definitivamente, 
+                     lo recomiendo ampliamente para quienes buscan recursos confiables y efectivos en la enseñanza del inglés.</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">IG</div>
+                    <div class="author-info">
+                        <h4>Itzel Gomez</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+    <div class="testimonio-card">
+                <p class="testimonio-text">Quiero recomendar ampliamente a ILAEC Escuela de Inglés. Mi hijo toma clases ahí y hemos tenido una experiencia excelente. 
+                    La maestra es muy profesional, paciente y tiene un enfoque dinámico que motiva a los alumnos a aprender y mejorar su nivel de inglés rápidamente. 
+                    Además, el ambiente es muy agradable y seguro, lo que permite que los niños se sientan cómodos y disfruten sus clases. 
+                    Estoy muy contenta con el avance que ha tenido mi hijo desde que empezó en ILAEC. Sin duda, es una excelente opción para quienes buscan una formación en inglés de calidad. 
+                    ¡Gracias, ILAEC, por su compromiso con la educación!</p>
+                <div class="testimonio-author">
+                    <div class="author-avatar">GV</div>
+                    <div class="author-info">
+                        <h4>Gabriela V.</h4>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+    </section>
+
+
+
+<section class="video-section">
+     <div class="section-title">
+            <h2>Casos reales de éxito</h2>
+            <p>Estos son algunos de nuestros alumnos que recomiendan nuestra escuela</p>
+            <br>
+    <div class="video-grid">
+
+
+            <div class="video-item">
+    <video id="video1" src="./assets/Testimonio1 -7da4ab80.mp4" playsinline></video>
+    <div class="video-controls">
+        <button onclick="togglePlay(this)">▶</button>
+        <button onclick="toggleMute(this)">🔊</button>
+        <button onclick="toggleFullscreen(this)">⛶</button>
+    </div>
+</div>
+
+<div class="video-item">
+    <video id="video2" src="./assets/Testimonio2-a57dc6c8.mp4" playsinline></video>
+    <div class="video-controls">
+        <button onclick="togglePlay(this)">▶</button>
+        <button onclick="toggleMute(this)">🔊</button>
+        <button onclick="toggleFullscreen(this)">⛶</button>
+    </div>
+</div>
+
+<div class="video-item">
+    <video id="video3" src="./assets/Testimonio3-912ed394.mp4" playsinline></video>
+    <div class="video-controls">
+        <button onclick="togglePlay(this)">▶</button>
+        <button onclick="toggleMute(this)">🔊</button>
+        <button onclick="toggleFullscreen(this)">⛶</button>
+    </div>
+</div>
+
+</section>
+
+
+
+
+    <!-- About Section -->
+    <section class="about scroll-reveal" id="nosotros">
+        <div class="section-title">
+            <h2>Nuestra Historia</h2>
+            <p>5 años transformando vidas</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h2>ILAEC - ENGLISH LANGUAGE CENTER</h2>
+                <p>Nació en 2020 como respuesta a los retos educativos de la pandemia, con el compromiso de ofrecer las clases de inglés de alta calidad, en un ambiente cercano y personalizado</p>
+                <p>Desde entonces hemos acompañado a niños, jóvenes y adultos a superar el nivel B1, apoyando su desarrollo académico, profesional y personal. Creemos que aprender inglés debe ser una experiencia práctica, significativa y transformadora</p>
+                
+                <div class="director-card">
+                    <div class="director-header">
+                        <div class="director-avatar">SC</div>
+                        <div class="director-info">
+                            <h3>Lic. Stephanie Cisneros</h3>
+                            <p>Director y Fundador</p>
+                        </div>
+                    </div>
+                    <p style="color: #64748b; line-height: 1.8;">Licenciada en Negocios Internacionales y maestra de inglés apasionada por transformar la forma en que se aprende el idioma. Con nivel C2 y más de ocho años de experiencia, se ha especializado en enseñar a niños, jóvenes y adultos mediante un enfoque práctico, dinámico y orientado al uso real del inglés.
+</p>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <h4>Fundación de ILAEC</h4>
+                    <p>Abrimos nuestras puertas con una visión revolucionaria en la enseñanza del inglés, abriendo nuestros primeros grupos y clases individuales</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2022</div>
+                    <h4>Se añaden nuevos servicios y temáticas</h4>
+                    <p>Para aumentar el aprendizaje abrimos talleres temáticos y clubes de conversación, además de la consolidación de grupos</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <h4>Registro oficial</h4>
+                    <p>Registramos de manera oficial ILAEC International English Lenguage Center y con ello la implementacion de actividades practicas y proyectos </p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <h4>Aplicación de métodos</h4>
+                    <p>Aplicamos métodos de Learn, Speak, Apply, además de la expansión de talleres y materiales educativos</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <h4>Expansión de ILAEC</h4>
+                    <p>Adquirimos nuevos salones y mobiliario, convenios institucionales y empresariales, reconocimientos comunitarios y más de 200 alumnos atendidos</p>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Gallery -->
+    <section class="gallery scroll-reveal" id="galeria">
+        <div class="section-title">
+            <h2>Nuestras Instalaciones</h2>
+            <p>Un espacio diseñado para tu aprendizaje</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="./assets/ClasesPersonalizadas-2b6ac590.jpg" alt="Descripción de la imagen">
+                <div class="gallery-placeholder"><i class="fas fa-chalkboard"></i></div>
+                <div class="gallery-overlay">
+                    <h4>Enseñamos cerca del alumno</h4>
+                    <p>Nuestra manera de enseñar es siempre estando cerca del alumno</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/Clases-1d28d906.jpg" alt="Clases ilaec">
+                <div class="gallery-placeholder"><i class="fas fa-book-reader"></i></div>
+                <div class="gallery-overlay">
+                    <h4>Clases</h4>
+                    <p>Nuestras clases son dinámicas y divertidas</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/Salon-de66e72a.jpg" alt="Clases ilaec">
+                <div class="gallery-placeholder"><i class="fas fa-users"></i></div>
+                <div class="gallery-overlay">
+                    <h4>Nuestros salones</h4>
+                    <p></p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/ClasesNiños-599c2718.jpg" alt="Clases ilaec">
+                <div class="gallery-placeholder"><i class="fas fa-coffee"></i></div>
+                <div class="gallery-overlay">
+                    <h4>Clases infantiles</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/AreaJuegos-c5cf330a.jpg" alt="Clases ilaec">
+                <div class="gallery-placeholder"><i class="fas fa-desktop"></i></div>
+                <div class="gallery-overlay">
+                    <h4>Área de juegos</h4>
+                    <p>Ludoteca para que jueguen tus niños mientras tu estudias</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./assets/Pasillo-12696539.jpg" alt="Clases ilaec">
+                <div class="gallery-placeholder"><i class="fas fa-video"></i></div>
+                <div class="gallery-overlay">
+                    <h4>Pasillo</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners/Contributors Section -->
+    <section class="partners scroll-reveal">
+        <div class="section-title">
+            <h2>Nuestros Aliados Estratégicos</h2>
+            <p>Contamos con convenios empresariales</p>
+        </div>
+        <div class="partners-container">
+            <div class="partner-bubble" data-url="https://www.facebook.com/detalles.carrusel">
+                <div class="partner-logo">
+                        <img src="./assets/DetallesCarrusel-f83e69f9.jpg">
+                </div>
+                <div class="partner-name">Detalles Carrusel</div>
+                <div class="partner-description">20% de descuento en tu primera compra de productos seleccionados</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/enari.psicoacademico/?igsh=Mjc0MnI5OHBmN21q#">
+                <div class="partner-logo">
+                     <img src="data:image/jpeg;base64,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">
+                </div>
+                <div class="partner-name">ENARI (Espacio integral de desarrollo psicológico y académico)</div>
+                <div class="partner-description">30% de descuento en sesión psicológica o regularización escolar.</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.facebook.com/VISHNEVA01?mibextid=wwXIfr&rdid=cZYoGN78uJ10PSHf&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1FzbWKvFTe%2F%3Fmibextid%3DwwXIfr#">
+                <div class="partner-logo">
+                    <img src="./assets/Vishneva-c0f95b33.jpg">
+                </div>
+                <div class="partner-name">Academia Vishneva</div>
+                <div class="partner-description">Clase muestra gratis y descuento en inscripción y mensualidad.</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/shalom.saborypaz/?igsh=MTZpZnhibTJoZWF0MA%3D%3D&utm_source=qr#">
+                <div class="partner-logo">
+                        <img src="data:image/jpeg;base64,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">
+                </div>
+                <div class="partner-name">Shalom Brunch & Dinner</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/gym.bf/?igsh=MWlxcmVoZXVtMG80bw%3D%3D#">
+                <div class="partner-logo">
+                    <img src="data:image/jpeg;base64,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">
+                </div>
+                <div class="partner-name">Befit Gym</div>
+                <div class="partner-description">10% de descuento en tu membresía (válido en cualquiera de sus dos gimnasios).</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/aivis.clinicaspa/?igsh=cXlzMXFyb21zcXVx&utm_source=qr#">
+                <div class="partner-logo">
+                    <img src="./assets/Alvis-914472d8.jpg">
+                </div>
+                <div class="partner-name">Alvis Clinic Spa</div>
+                <div class="partner-description">Facial gratis o masaje relajante de 40 minutos (checar disponibilidad)</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/psic.karengarcia25/">
+                <div class="partner-logo">
+                    <img src="./assets/psicKaren-f44f5173.jpg">
+                </div>
+                <div class="partner-name">Psicologa Karen</div>
+                <div class="partner-description">$100 MXN de descuento en la primera consulta.</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/guijarro.nailss/?igsh=MWJoajEwdTd3ZG9teQ%3D%3D#">
+                <div class="partner-logo">
+                    <img src="./assets/guijarro-6030a235.jpg">
+                </div>
+                <div class="partner-name">Guijarro Nailss</div>
+                <div class="partner-description">20% de descuento en la primera aplicación de acrílico o gel semipermanente.</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/kleidos.studio/?igsh=MXdjOTA5cTNzOGs1OQ%3D%3D#">
+                <div class="partner-logo">
+                    <img src="./assets/kleidos-fb2381f8.jpg">
+                </div>
+                <div class="partner-name">Kleidos Studio</div>
+                <div class="partner-description">15% de descuento en cursos de arte e ilustración + una clase de manualidades gratis para niños.</div>
+            </div>
+
+            <div class="partner-bubble" data-url="https://www.instagram.com/gymforce_guzman/?igsh=eWlxdTR0bjhpMDlo#">
+                <div class="partner-logo">
+                    <img src="./assets/GymForce-6916baad.jpg">
+                </div>
+                <div class="partner-name">Gym force</div>
+                <div class="partner-description">Clase muestra gratuita y 20% de descuento en inscripción.</div>
+            </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="schedule scroll-reveal">
+        <div class="section-title">
+            <h2>Horarios Disponibles</h2>
+            <p>Encuentra el horario perfecto para ti</p>
+            <p>Contáctanos para preguntar por más horarios disponibles</p>
+        </div>
+        <div class="schedule-container">
+            <div class="schedule-table">
+                <div class="schedule-row header">
+                    <div>Día</div>
+                    <div>Horarios</div>
+                    <div>Disponibilidad</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Lunes y miércole</div>
+                    <div class="schedule-time">4:00-5:30 pm nivel pre-A1 para niños de 4 a 7 años</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta Disponibilidad</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Lunes y miércole</div>
+                    <div class="schedule-time">7:00-8:30 pm 15+ nivel A2</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta Disponibilidad</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Martes y jueves</div>
+                    <div class="schedule-time">4:00-5:30 pm A1 niños de 8-12 años</div>
+                    <div class="schedule-status"><span class="status-badge status-limited">Últimos Lugares</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Martes y jueves</div>
+                    <div class="schedule-time">5:30-7:00 pm A2 11-14 años</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta disponibilidad</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Martes y jueves</div>
+                    <div class="schedule-time">7:00-8:30 pm Adultos 15+</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta disponibilidad</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Sábado</div>
+                    <div class="schedule-time">8:00-11:00 am  15+ adultos nivel B1-B2</div>
+                    <div class="schedule-status"><span class="status-badge status-limited">Últimos Lugares</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Sábado</div>
+                    <div class="schedule-time">8:00-11:00 am de 8-12 años nivel A1</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta disponibilidad</span></div>
+                </div>
+            </div>
+        </div>        
+    </section>
+
+    
+    <!-- Schedule -->
+    <section class="schedule scroll-reveal">
+        <div class="section-title">
+            <h2>Próximos Horarios Disponibles</h2>
+            <p>Consulta nuestros próximos horarios</p>
+        </div>
+        <div class="schedule-container">
+            <div class="schedule-table">
+                <div class="schedule-row header">
+                    <div>Día</div>
+                    <div>Horarios</div>
+                    <div>Disponibilidad</div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Martes y jueves</div>
+                    <div class="schedule-time">5:30-7:00 pm A1 adolescentes 11-14</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta Disponibilidad</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">lunes y miércoles</div>
+                    <div class="schedule-time">7:00-8:30 pm A1 adultos 15+</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta Disponibilidad</span></div>
+                </div>
+                <div class="schedule-row">
+                    <div class="schedule-day">Sábados</div>
+                    <div class="schedule-time">11:00-2:00 pm A1 adultos 15+</div>
+                    <div class="schedule-status"><span class="status-badge status-available">Alta disponibilidad</span></div>
+                </div>
+            </section>
+
+    <!-- Contact Section -->
+    <section class="contact scroll-reveal" id="contacto">
+        <div class="section-title">
+            <h2>Contáctanos</h2>
+            <p>Estamos listos para ayudarte a comenzar</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 style="margin-bottom: 30px; color: var(--dark);">Información de Contacto</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h3>Dirección</h3>
+                        <p>Paseo de Asturias 10A, Paseos del sol, Ciudad Guzmán, Jalisco, México</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h3>Teléfonos</h3>
+                        <p>+52 341 204 5000</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>Tchr.email.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h3>Horario de Atención</h3>
+                        <p>Lunes a viernes de 7:00 am- 8:30 pm <br>Sábado 8:00am- 2:00pm</p>
+                    </div>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: var(--dark);">Síguenos en Redes Sociales</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/ILAEC.English" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/ilaec_idiomas/?fbclid=IwY2xjawOcq1tleHRuA2FlbQIxMABicmlkETFreW1vbzlIRWRlUFYyaDBYc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHikZpHXvSItl4yGKV-GQnhlcsSjWzTpKrhyKCtW0tcYwxl_edOFIa62AECrg_aem_75HC6AqS0E5I3AVK8QgOeQ#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/52phone number?text=Hola%2C%20quisiera%20pedir%20mas%20informacion%20acerca%20de%20las%20clases%20por%20favor"  class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@da.ticher?_r=1&_t=ZS-91ukEhhoAuT" class="social-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m24!1m12!1m3!1d3399.575268998781!2d-103.47311077532012!3d19.684805882579283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m9!3e2!4m3!3m2!1d19.6854069!2d-103.4731537!4m3!3m2!1d19.6856!2d-103.47305929999999!5e1!3m2!1ses-419!2smx!4v1764738981288!5m2!1ses-419!2smx"
+                    width="100%"
+                    height="300"
+                    style="border:0; border-radius: 15px;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+                <p style="margin-top: 20px; font-size: 1.2rem;">Ubicación en Google Maps</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ILAEC</h3>
+                <p>English Language Center. Transformando vidas a través del aprendizaje de idiomas desde 2020.</p>
+                <div class="social-links" style="margin-top: 20px;">
+                    <a href="https://www.facebook.com/ILAEC.English" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/ilaec_idiomas/?fbclid=IwY2xjawOcq1tleHRuA2FlbQIxMABicmlkETFreW1vbzlIRWRlUFYyaDBYc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHikZpHXvSItl4yGKV-GQnhlcsSjWzTpKrhyKCtW0tcYwxl_edOFIa62AECrg_aem_75HC6AqS0E5I3AVK8QgOeQ#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/52phone number?text=Hola%2C%20quisiera%20pedir%20mas%20informacion%20acerca%20de%20las%20clases%20por%20favor"  class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@da.ticher?_r=1&_t=ZS-91ukEhhoAuT" class="social-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#modalidades">Modalidades</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#testimonios">Testimonios</a>
+                <a href="ExamenUbicacion.html">Examen de Ubicación</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Modalidades</h3>
+                <a href="#modalidades">Clases Grupales</a>
+                <a href="#modalidades">Clases Individual</a>
+                <a href="#modalidades">Clases Semi-personalizado</a>
+                <a href="#modalidades">Club de conversacion</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-phone"></i>+523412045000</p>
+                <p><i class="fas fa-envelope"></i>Tchr.step@ilaec.com</p>
+                <p><i class="fas fa-map-marker-alt"></i>Paseo de Asturias 10A, Paseos del sol, Ciudad Guzmán, Jalisco, México</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ILAEC - English Language Center. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Panel for Promotions -->
+    <div class="admin-toggle-btn" id="adminToggleBtn" title="Panel de Administración">
+    </div>
+
+
+        
+        <div class="promo-toggle-container">
+            <span class="promo-toggle-label">Banner Superior</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="topBannerToggle" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="promo-toggle-container">
+            <span class="promo-toggle-label">Sección Promociones</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="promoSectionToggle" checked>
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-button" id="chatButton">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <h3>¿En qué podemos ayudarte?</h3>
+                <span class="chat-close" id="chatClose">&times;</span>
+            </div>
+            <div class="chat-body">
+                <div class="chat-message">
+                    ¡Hola! 👋 Soy el asistente virtual de ILAEC. Selecciona una opción para ayudarte:
+                </div>
+                <div class="chat-options">
+
+    <div class="chat-option" onclick="sendOptionToWhatsApp('Horarios')">
+        <i class="fas fa-clock"></i> Horarios disponibles
+    </div>
+
+    <div class="chat-option" onclick="sendOptionToWhatsApp('Precios')">
+        <i class="fas fa-dollar-sign"></i> Precios y planes
+    </div>
+
+    <div class="chat-option" onclick="sendOptionToWhatsApp('Examen')">
+        <i class="fas fa-clipboard-check"></i> Examen de ubicación
+    </div>
+
+    <div class="chat-option" onclick="sendOptionToWhatsApp('Modalidades')">
+        <i class="fas fa-graduation-cap"></i> Modalidades de estudio
+    </div>
+
+    <div class="chat-option" onclick="sendOptionToWhatsApp('Asesor')">
+        <i class="fas fa-headset"></i> Hablar con un asesor
+    </div>
+
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Loader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 2000);
+        });
+
+        // Promo Banner Controls
+        const promoBanner = document.getElementById('promoBanner');
+        const promoClose = document.getElementById('promoClose');
+        const hero = document.querySelector('.hero');
+
+        // Show promo banner on load
+        setTimeout(() => {
+            promoBanner.classList.add('active');
+            hero.classList.add('promo-active');
+        }, 2500);
+
+        // Close promo banner
+        promoClose.addEventListener('click', function() {
+            promoBanner.classList.remove('active');
+            hero.classList.remove('promo-active');
+        });
+
+        // Admin Panel Controls
+        const adminToggleBtn = document.getElementById('adminToggleBtn');
+        const promoAdminPanel = document.getElementById('promoAdminPanel');
+        const topBannerToggle = document.getElementById('topBannerToggle');
+        const promoSectionToggle = document.getElementById('promoSectionToggle');
+        const promoSection = document.querySelector('.promo-section');
+
+        adminToggleBtn.addEventListener('click', function() {
+            promoAdminPanel.classList.toggle('show');
+        });
+
+        function closeAdminPanel() {
+            promoAdminPanel.classList.remove('show');
+        }
+
+        // Toggle top banner
+        topBannerToggle.addEventListener('change', function() {
+            if (this.checked) {
+                promoBanner.classList.add('active');
+                hero.classList.add('promo-active');
+            } else {
+                promoBanner.classList.remove('active');
+                hero.classList.remove('promo-active');
+            }
+        });
+
+        // Toggle promo section
+        promoSectionToggle.addEventListener('change', function() {
+            if (this.checked) {
+                promoSection.style.display = 'block';
+            } else {
+                promoSection.style.display = 'none';
+            }
+        });
+
+        // Countdown Timer Function
+        function startCountdown(elementId, endDate, cardElement) {
+            const countdownElement = document.getElementById(elementId);
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = endDate - now;
+
+                if (distance < 0) {
+                    countdownElement.innerHTML = '<span class="countdown-expired">¡Promoción Finalizada!</span>';
+                    // Hide the promo card when countdown reaches 0
+                    if (cardElement) {
+                        setTimeout(() => {
+                            cardElement.style.opacity = '0';
+                            cardElement.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                cardElement.style.display = 'none';
+                                checkIfAllPromosExpired();
+                            }, 500);
+                        }, 2000); // Wait 2 seconds before hiding
+                    }
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `
+                    <div class="countdown-unit">
+                        <span class="countdown-number">${days}</span>
+                        <span class="countdown-label">días</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-number">${hours.toString().padStart(2, '0')}</span>
+                        <span class="countdown-label">horas</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-number">${minutes.toString().padStart(2, '0')}</span>
+                        <span class="countdown-label">min</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-number">${seconds.toString().padStart(2, '0')}</span>
+                        <span class="countdown-label">seg</span>
+                    </div>
+                `;
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        // Check if all promos are expired and hide section
+        function checkIfAllPromosExpired() {
+            const promoCards = document.querySelectorAll('.promo-card');
+            let allHidden = true;
+            promoCards.forEach(card => {
+                if (card.style.display !== 'none') {
+                    allHidden = false;
+                }
+            });
+            
+            if (allHidden) {
+                const promoSection = document.querySelector('.promo-section');
+                promoSection.style.opacity = '0';
+                setTimeout(() => {
+                    promoSection.style.display = 'none';
+                    // Also hide banner and update toggle
+                    promoBanner.classList.remove('active');
+                    hero.classList.remove('promo-active');
+                    topBannerToggle.checked = false;
+                    promoSectionToggle.checked = false;
+                }, 500);
+            }
+        }
+
+        // Set end dates for promotions (you can change these dates)
+        // Format: new Date('Year, Month(0-11), Day, Hour, Minute, Second')
+        const promo1EndDate = new Date('2005-01-01 23:59:59').getTime();
+        const promo2EndDate = new Date('2005-01-01 23:59:59').getTime();
+        const promo3EndDate = new Date('2005-01-01 23:59:59').getTime();
+
+        // Get promo card elements
+        const promoCards = document.querySelectorAll('.promo-card');
+
+        // Start countdowns with their respective cards
+        startCountdown('countdown1', promo1EndDate, promoCards[0]);
+        startCountdown('countdown2', promo2EndDate, promoCards[1]);
+        startCountdown('countdown3', promo3EndDate, promoCards[2]);
+
+        // Top banner mini countdown
+        function updateTopBannerCountdown() {
+            const now = new Date().getTime();
+            const distance = promo1EndDate - now;
+            const topBannerElement = document.getElementById('topBannerCountdown');
+
+            if (distance < 0) {
+                topBannerElement.textContent = 'Promoción finalizada';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            if (days > 0) {
+                topBannerElement.textContent = `Termina en ${days} días y ${hours} horas`;
+            } else {
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                topBannerElement.textContent = `Termina en ${hours}h ${minutes}m`;
+            }
+        }
+
+        updateTopBannerCountdown();
+        setInterval(updateTopBannerCountdown, 60000); // Update every minute
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Chat widget
+        const chatButton = document.getElementById('chatButton');
+        const chatBox = document.getElementById('chatBox');
+        const chatClose = document.getElementById('chatClose');
+
+        chatButton.addEventListener('click', function() {
+            chatBox.classList.toggle('active');
+        });
+
+        chatClose.addEventListener('click', function() {
+            chatBox.classList.remove('active');
+        });
+
+const PHONE_NUMBER = "523412045000"; // tu WhatsApp
+
+function sendOptionToWhatsApp(option) {
+
+    let message = '';
+
+    switch(option) {
+        case 'Horarios':
+            message = 'Hola, me gustaría información sobre los horarios disponibles.';
+            break;
+        case 'Precios':
+            message = 'Hola, quiero conocer los precios y planes.';
+            break;
+        case 'Examen':
+            message = 'Hola, me interesa el examen de ubicación.';
+            break;
+        case 'Modalidades':
+            message = 'Hola, me gustaría información sobre las modalidades de estudio.';
+            break;
+        case 'Asesor':
+            message = 'Hola, quiero hablar con un asesor.';
+            break;
+    }
+
+    // (opcional) mostrar en la web lo que eligió el usuario
+    const chatBody = document.querySelector('.chat-body');
+    if (chatBody) {
+        chatBody.innerHTML += `
+            <div class="chat-message user">
+                <strong>Tú:</strong> ${message}
+            </div>
+        `;
+    }
+
+    // Abrir WhatsApp
+    const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+}
+
+
+        // Animated counters for stats
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('+') ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '');
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach((counter, index) => {
+                        const values = ['10', '500', '95'];
+                        counter.setAttribute('data-target', values[index]);
+                        setTimeout(() => animateCounter(counter), index * 200);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) {
+            statsObserver.observe(heroStats);
+        }
+
+        // Gallery modal effect
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Here you could add a lightbox/modal functionality
+                console.log('Gallery item clicked');
+            });
+        });
+
+        // Partners click handler
+        document.querySelectorAll('.partner-bubble').forEach(partner => {
+            partner.addEventListener('click', function() {
+                const url = this.getAttribute('data-url');
+                if (url) {
+                    window.open(url, '_blank');
+                }
+            });
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = 'translateY(' + (scrolled * 0.5) + 'px)';
+            }
+        });
+
+        // Form validation (if you add a contact form later)
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Add floating animation to feature cards
+        const featureCards = document.querySelectorAll('.feature-card');
+        featureCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Auto-close chat after inactivity
+        let chatTimeout;
+        chatButton.addEventListener('click', function() {
+            clearTimeout(chatTimeout);
+            chatTimeout = setTimeout(() => {
+                if (chatBox.classList.contains('active')) {
+                    chatBox.classList.remove('active');
+                }
+            }, 300000); // 5 minutes
+        });
+
+        // Add typing indicator for chat
+        function showTypingIndicator() {
+            const indicator = document.createElement('div');
+            indicator.className = 'chat-message';
+            indicator.innerHTML = '<i>Escribiendo...</i>';
+            indicator.id = 'typing-indicator';
+            document.querySelector('.chat-body').appendChild(indicator);
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // Enhanced chat responses with typing effect
+        const originalChatResponse = chatResponse;
+        chatResponse = function(option) {
+            showTypingIndicator();
+            setTimeout(() => {
+                hideTypingIndicator();
+                originalChatResponse(option);
+            }, 1000);
+        };
+
+        // Add bounce effect to CTA buttons
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = 'bounce 0.5s';
+                }, 10);
+            });
+        });
+
+        // Add CSS for bounce animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Console welcome message
+        console.log('%c¡Bienvenido a ILAEC! 🎓', 'color: #667eea; font-size: 24px; font-weight: bold;');
+        console.log('%cSi eres desarrollador y estás revisando el código, ¡nos encantaría conocerte!', 'color: #764ba2; font-size: 14px;');
+        console.log('%cContacto: info@ilaec.edu.mx', 'color: #64748b; font-size: 12px;');
+    </script>
+</body>
+
+<script>
+function getVideoFromButton(button) {
+    return button.closest('.video-item').querySelector('video');
+}
+
+function togglePlay(button) {
+    const video = getVideoFromButton(button);
+
+    if (video.paused) {
+        video.muted = false;
+        video.play();
+    } else {
+        video.pause();
+        video.currentTime = 0; // vuelve al inicio si quieres
+    }
+}
+
+function toggleMute(button) {
+    const video = getVideoFromButton(button);
+    video.muted = !video.muted;
+}
+
+function toggleFullscreen(button) {
+    const video = getVideoFromButton(button);
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+    } else {
+        if (video.requestFullscreen) {
+            video.requestFullscreen();
+        } else if (video.webkitRequestFullscreen) {
+            video.webkitRequestFullscreen(); // Safari
+        } else if (video.msRequestFullscreen) {
+            video.msRequestFullscreen(); // IE
+        }
+    }
+}
+</script>
+
+</html>

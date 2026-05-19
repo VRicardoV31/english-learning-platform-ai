@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Ubicación - ILAEC</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("..."); //Public Key
+        })();
+    </script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const AudioPlayer = ({ src, plays, maxPlays = 2, onPlay }) => {
+          const audioRef = useRef(null);
+
+          const play = async () => {
+            if (plays >= maxPlays) return;
+
+            try {
+              audioRef.current.currentTime = 0;
+              await audioRef.current.play();
+              onPlay();
+            } catch (e) {
+              alert('Error reproduciendo el audio');
+              console.error(e);
+            }
+          };
+
+          return (
+            <div className="audio-player text-center my-8">
+              <audio ref={audioRef} src={src} preload="auto"></audio>
+
+              <button 
+                onClick={play} 
+                disabled={plays >= maxPlays}
+                className={`inline-flex items-center gap-3 px-8 py-4 rounded-lg font-bold text-lg transition duration-300 ${
+                  plays >= maxPlays 
+                    ? 'bg-gray-400 text-gray-700 cursor-not-allowed' 
+                    : 'bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 shadow-lg'
+                }`}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+                {plays >= maxPlays ? 'Audio agotado' : 'Reproducir Audio'}
+              </button>
+
+              <p className="text-gray-600 text-sm mt-4">
+                Reproducciones: {plays} / {maxPlays} ({maxPlays - plays} restantes)
+              </p>
+            </div>
+          );
+        };
+
+        const CheckCircle = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        );
+
+        const Clock = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        );
+
+        const Send = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+        );
+
+        const Mail = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+        );
+
+        const Download = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+        );
+
+        const Loader2 = ({ className }) => (
+            <svg className={`${className} animate-spin`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+            </svg>
+        );
+
+        const Volume2 = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+        );
+
+        const TrendingUp = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+        );
+
+        const TrendingDown = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+            </svg>
+        );
+
+        const AlertCircle = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        );
+
+        const Award = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+        );
+
+        const Lightbulb = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+        );
+
+        const ExamenUbicacion = () => {
+            const [currentSection, setCurrentSection] = useState('inicio');
+            const [userInfo, setUserInfo] = useState({ nombre: '', telefono: '', correo: '', edad: '' });
+            const [currentQuestion, setCurrentQuestion] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [timeLeft, setTimeLeft] = useState(3600);
+            const [examStarted, setExamStarted] = useState(false);
+            const [showResults, setShowResults] = useState(false);
+            const [isLoadingResults, setIsLoadingResults] = useState(false);
+            const [audioPlays, setAudioPlays] = useState({});
+            const [isSendingEmail, setIsSendingEmail] = useState(false);
+
+            const preguntas = [
+                { id: 1, seccion: 'Grammar', pregunta: 'Eggs make me sick ……. I can\'t eat that omelette.', opciones: ['but', 'because', 'so', 'what'], respuestaCorrecta: 2 }, 
+                { id: 2, seccion: 'Grammar', pregunta: 'I never …………. but my father …………….',opciones: ['smokes/ does', 'smoke/ do', 'smoke/ does', 'smokes/ do'], respuestaCorrecta: 2 }, 
+                { id: 3, seccion: 'Grammar', pregunta: 'Listen! She ……………………….. a song', opciones: ['sing', 'singing', 'sings', 'is singing'], respuestaCorrecta: 3 }, 
+                { id: 4, seccion: 'Grammar', pregunta: 'A: Have you ……. been to Thailand?\nB: No, …….', opciones: ['never / ever', 'never / yet', 'ever/ never', 'ever / just'], respuestaCorrecta: 2 }, 
+                { id: 5, seccion: 'Grammar', pregunta: 'Nancy\'s car is …. than mine, but Ben\'s car is ….. car.', opciones: ['the most expensive/ more expensive', 'more expensive / the most expensive', 'expensiver/ expensivest', 'most expensive / the more expensive'], respuestaCorrecta: 1 },
+                { id: 6, seccion: 'Grammar', pregunta: 'A: What ..... you .... at the time of the murder?\nB: I .......... my beautiful flowers.', opciones: ['was/ doing/ was cleaning', 'were/ do / were planting', 'were/ doing/ was watering', 'was/ do/ were packing'], respuestaCorrecta: 2 }, 
+                { id: 7, seccion: 'Grammar', pregunta: 'A: I …. like a cup of coffee, please.\nB: Certainly, sir.', opciones: ['don\'t', 'am not', 'should', 'would'], respuestaCorrecta: 3 }, 
+                { id: 8, seccion: 'Grammar', pregunta: 'The road was icy so I drove ….', opciones: ['slowest', 'slower than', 'slow', 'slowly'], respuestaCorrecta: 3 }, 
+                { id: 9, seccion: 'Grammar', pregunta: 'A: Where is your sister?\nB: She\'s…… to the cinema.', opciones: ['gone', 'went', 'been', 'go'], respuestaCorrecta: 0 }, 
+                { id: 10, seccion: 'Vocabulary', pregunta: 'Ben Ten has …. magic watch but he doesn\'t have … wand.', opciones: ['a / any', 'some/ any', 'an / some', 'any/ some'], respuestaCorrecta: 0 }, 
+                { id: 11, seccion: 'Vocabulary', pregunta: 'A: Excuse me, …?\nB: It is over there.', opciones: ['Can you play the piano?', 'Where are the cups?', 'Where is the city museum?', 'What time is it?'], respuestaCorrecta: 2 },
+                { id: 12, seccion: 'Vocabulary', pregunta: 'My father … goes to work by bus. He … walks to work.', opciones: ['usually/ always', 'always/ usually', 'always/ never', 'often/ always'], respuestaCorrecta: 2 }, 
+                { id: 13, seccion: 'Grammar', pregunta: 'A: Where does Burak live?\nB: He ……………… in Ankara.', opciones: ['live', 'living', 'lives', 'is live'], respuestaCorrecta: 2 }, 
+                { id: 14, seccion: 'Grammar', pregunta: 'Lions ……….. fly but they …………… run very fast.', opciones: ['can/ can', 'can\'t/ can', 'cannot/ can\'t', 'can/ can\'t'], respuestaCorrecta: 1 }, 
+                { id: 15, seccion: 'Grammar', pregunta: 'I would like …. to help …. father in the garage.', opciones: ['we/ our', 'you/ your', 'me/ them', 'us/ ours'], respuestaCorrecta: 1 }, 
+                { id: 16, seccion: 'Grammar', pregunta: 'Mrs. Smith never … to her office … car.', opciones: ['go/ by', 'is going/ in', 'goes/ by', 'goes/ to'], respuestaCorrecta: 2 },
+                { id: 17, seccion: 'Grammar', pregunta: 'A: What ….you …. next Sunday?\nB: I haven\'t decided, yet.', opciones: ['did / do', 'are/ doing', 'were / doing', 'have/ done'], respuestaCorrecta: 1 }, 
+                { id: 18, seccion: 'Vocabulary', pregunta: 'Gabriel is … honest boy. We like … a lot.', opciones: ['a/ him', 'an/ him', 'any/ his', 'some/ his'], respuestaCorrecta: 1 }, 
+                { id: 19, seccion: 'Grammar', pregunta: 'She ......................... married next January.', opciones: ['is going to get', 'getting', 'going to get', 'is get'], respuestaCorrecta: 0 }, 
+                { id: 20, seccion: 'Vocabulary', pregunta: 'Our teacher says we haven\'t got … time. We must hurry …', opciones: ['a lot of/ for', 'much/ up', 'many/ up', 'some/ for'], respuestaCorrecta: 1 }, 
+                { id: 21, seccion: 'Grammar', pregunta: 'Martha ………………. jeans today.', opciones: ['wore', 'wear', 'wears', 'is wearing'], respuestaCorrecta: 3 },
+                {
+                  id: 22,
+                  seccion: 'Listening',
+                  tipo: 'audio',
+                  audioUrl: '/audio/Audio1.mp3',
+                  instruccion: 'Escucha el audio (máximo 2 veces) y contesta:',
+                  pregunta: 'According to the audio, what is she going to do in London?',
+                  opciones: [
+                    'She is going to go to the doctor and to go shopping.',
+                    'She is excited to practice English.',
+                    'She is going to see a play and visit a museum.',
+                    'Because she is going to visit her brother.'
+                  ],
+                  respuestaCorrecta: 2
+                },
+                { id: 23, seccion: 'Grammar', pregunta: 'My son usually……….to school on foot, but today I…….. him to school.', opciones: ['go/ takes', 'goes/ am taking', 'is going/ takes', 'is going/ take'], respuestaCorrecta: 1 },
+                { id: 25, seccion: 'Vocabulary', pregunta: 'Can you buy two …. of bread while coming home?', opciones: ['knives', 'wolves', 'loaves', 'tubes'], respuestaCorrecta: 2 },
+                { id: 26, seccion: 'Grammar', pregunta: 'The game starts …… 22:00 …….. night.', opciones: ['in/ on', 'on/ at', 'on/ in', 'at/ at'], respuestaCorrecta: 3 },
+                { id: 27, seccion: 'Grammar', pregunta: 'A: … ?\nB: Three times a week.', opciones: ['How many days are there in a week?', 'Where were you last week?', 'How often do you eat chicken?', 'What time are we meeting?'], respuestaCorrecta: 2 },
+                { id: 28, seccion: 'Grammar', pregunta: 'Last month, the whole family … together and … a nice weekend.', opciones: ['come/ spent', 'came/ spent', 'came/ spend', 'come/ spend'], respuestaCorrecta: 1 },
+                { id: 29, seccion: 'Grammar', pregunta: 'Sue:…… I borrow this book, please?\nLibrarian: Sure.', opciones: ['may', 'want to', 'would like', 'have'], respuestaCorrecta: 0 },
+                { id: 30, seccion: 'Grammar', pregunta: 'Trains in London are more crowded ... in Paris.', opciones: ['than', 'as', 'like', 'that'], respuestaCorrecta: 0 },
+                { id: 31, seccion: 'Grammar', pregunta: 'We _________ the train tickets.', opciones: ['haven\'t buyed', 'haven\'t bought', 'hasn\'t bought', 'hasn\'t buyed'], respuestaCorrecta: 1 },
+                { id: 32, seccion: 'Grammar', pregunta: '…in the dark room. …the lights. It\'s bad for your eyes.', opciones: ['Read /turn off', 'Read / turn on', 'Don\'t read /turn off', 'Don\'t read /turn on'], respuestaCorrecta: 3 },
+                { id: 33, seccion: 'Grammar', pregunta: 'My school starts …..…eight o\'clock …..... the morning.', opciones: ['in / at', 'at / at', 'at/ in', 'on/ in'], respuestaCorrecta: 2 },
+                { id: 34, seccion: 'Grammar', pregunta: 'You and I … at the same age. You ... fourteen but I... sixteen.', opciones: ['am/ are/ isn\'t', 'aren\'t/ are/ am', 'isn\'t/ am/ aren\'t', 'are/ is/ am'], respuestaCorrecta: 1 },
+                { id: 35, seccion: 'Grammar', pregunta: 'A: …. did you arrive?\nB: Just ten minutes ago.', opciones: ['Where', 'How', 'When', 'What'], respuestaCorrecta: 2 },
+                { id: 36, seccion: 'Grammar', pregunta: 'Deniz and …… family live …… Denmark.', opciones: ['her/ at', 'their/ from', 'she/ on', 'her/ in'], respuestaCorrecta: 3 },
+                { id: 37, seccion: 'Listening', tipo: 'audio', audioUrl: '/audio/Audio2.mp3', instruccion: 'Escucha el audio y responde:', pregunta: 'Where is Scott?', opciones: ['In the car.', 'In the kitchen.', 'In his bedroom.', 'In the classroom.'], respuestaCorrecta: 2 },
+                { id: 38, seccion: 'Vocabulary', pregunta: 'I want to make a cake. There is …..… flour but, there aren\'t …..….. eggs.', opciones: ['any/ any', 'any/ some', 'some/ any', 'some/ some'], respuestaCorrecta: 2 },
+                { id: 39, seccion: 'Grammar', pregunta: 'On a plane, you …………… use your mobile phone.', opciones: ['must', 'can\'t', 'can', 'not'], respuestaCorrecta: 1 },
+                { id: 40, seccion: 'Vocabulary', pregunta: '……………..…… days…………there in a week?', opciones: ['How much/ is', 'How much/ are', 'How many/ are', 'How many/ is'], respuestaCorrecta: 2 },
+                { id: 41, seccion: 'Vocabulary', pregunta: 'He has some nice pictures hanging…. his office wall', opciones: ['on', 'under', 'at', 'between'], respuestaCorrecta: 0 },
+                { id: 42, seccion: 'Vocabulary', pregunta: 'A: What\'s the matter … your car?\nB: I don\'t know.', opciones: ['by', 'to', 'is', 'with'], respuestaCorrecta: 3 },
+                { id: 43, seccion: 'Grammar', pregunta: 'A: What did you ..... last weekend?\nB: I ..... to Paris and I ..... a croissant. I loved it.', opciones: ['did/ gone/ eat', 'do/ go/ ate', 'do/ went/ eaten', 'do/ went/ ate'], respuestaCorrecta: 3 },
+                { id: 44, seccion: 'Grammar', pregunta: 'We have a party tonight. Come and join .........', opciones: ['you', 'we', 'our', 'us'], respuestaCorrecta: 3 },
+                { id: 45, seccion: 'Grammar', pregunta: 'A: ......... you ….. a sister?\nB: Yes, I do but I .......... a brother.', opciones: ['Have/ have/ has', 'Does/ have/ haven\'t', 'Do/ have/don\'t have', 'Do/has/don\'t'], respuestaCorrecta: 2 },
+                { id: 46, seccion: 'Vocabulary', pregunta: 'Our school is………………… the post-office.', opciones: ['behind', 'in', 'under', 'between'], respuestaCorrecta: 0 },
+                { id: 47, seccion: 'Listening', tipo: 'audio', audioUrl: '/audio/Audio2.mp3', instruccion: 'Escucha el audio y responde:', pregunta: 'How old is Scott?', opciones: ['Three years old', 'Five years old', 'Seven years old', 'Six years old'], respuestaCorrecta: 2 },
+                { id: 48, seccion: 'Grammar', pregunta: 'She still hasn\'t … reading the book I… her.', opciones: ['finish/ borrow', 'finished/ borrowed', 'finished/ lent', 'finish/ lend'], respuestaCorrecta: 2 },
+                { id: 49, seccion: 'Vocabulary', pregunta: '… me the truth! Where were you last night?', opciones: ['Use', 'Tell', 'Touch', 'Say'], respuestaCorrecta: 1 },
+                { id: 50, seccion: 'Vocabulary', pregunta: 'A: Do you … English books?\nB: Yes, I … books.', opciones: ['have/ have many', 'have much/ some', 'many/ a little', 'any/ a lot of'], respuestaCorrecta: 0 }
+            ];
+
+            useEffect(() => {
+                if (examStarted && timeLeft > 0 && !showResults) {
+                    const timer = setInterval(() => setTimeLeft(prev => prev - 1), 1000);
+                    return () => clearInterval(timer);
+                } else if (timeLeft === 0 && !showResults) {
+                    handleFinishExam();
+                }
+            }, [examStarted, timeLeft, showResults]);
+
+            const formatTime = (seconds) => {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            };
+
+            const enviarCorreoInicio = async () => {
+                setIsSendingEmail(true);
+                try {
+                    const templateParams = {
+                        nombre: userInfo.nombre,
+                        telefono: userInfo.telefono,
+                        correo: userInfo.correo,
+                        edad: userInfo.edad,
+                        fecha: new Date().toLocaleDateString('es-MX', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                    };
+
+                    await emailjs.send(
+                        'service_m9r5pkb',
+                        'template_3a1otgr',
+                        templateParams
+                    );
+                    console.log('✅ Correo de inicio enviado exitosamente');
+                } catch (error) {
+                    console.error('❌ Error al enviar correo de inicio:', error);
+                } finally {
+                    setIsSendingEmail(false);
+                }
+            };
+
+            const handleStartExam = async () => {
+                if (userInfo.nombre && userInfo.telefono && userInfo.correo && userInfo.edad) {
+                    await enviarCorreoInicio();
+                    setExamStarted(true);
+                    setCurrentSection('examen');
+                } else {
+                    alert('Por favor completa todos tus datos antes de iniciar el examen.');
+                }
+            };
+
+            const handleAnswer = (questionId, answerIndex) => {
+                setAnswers({ ...answers, [questionId]: answerIndex });
+            };
+
+            const handleNext = () => {
+                if (currentQuestion < preguntas.length - 1) setCurrentQuestion(currentQuestion + 1);
+            };
+
+            const handlePrevious = () => {
+                if (currentQuestion > 0) setCurrentQuestion(currentQuestion - 1);
+            };
+
+            const calculateScore = () => {
+                let correctAnswers = 0;
+                const secciones = {};
+                
+                preguntas.forEach(pregunta => {
+                    if (!secciones[pregunta.seccion]) {
+                        secciones[pregunta.seccion] = { correctas: 0, total: 0 };
+                    }
+                    secciones[pregunta.seccion].total++;
+                    
+                    if (answers[pregunta.id] === pregunta.respuestaCorrecta) {
+                        correctAnswers++;
+                        secciones[pregunta.seccion].correctas++;
+                    }
+                });
+
+                return {
+                    correctAnswers,
+                    totalQuestions: preguntas.length,
+                    percentage: Math.round((correctAnswers / preguntas.length) * 100),
+                    secciones
+                };
+            };
+
+            const getNivel = (percentage) => {
+                if (percentage >= 90) return 'C1 - Avanzado';
+                if (percentage >= 75) return 'B2 - Intermedio Alto';
+                if (percentage >= 60) return 'B1 - Intermedio';
+                if (percentage >= 45) return 'A2 - Pre-Intermedio';
+                return 'A1 - Básico';
+            };
+
+            const getFortalezasDebilidades = () => {
+                const score = calculateScore();
+                const fortalezas = [];
+                const debilidades = [];
+
+                Object.keys(score.secciones).forEach(seccion => {
+                    const { correctas, total } = score.secciones[seccion];
+                    const porcentaje = (correctas / total) * 100;
+                    
+                    if (porcentaje >= 70) {
+                        fortalezas.push(`${seccion}: ${correctas}/${total} (${Math.round(porcentaje)}%)`);
+                    } else if (porcentaje < 50) {
+                        debilidades.push(`${seccion}: ${correctas}/${total} (${Math.round(porcentaje)}%)`);
+                    }
+                });
+
+                return { fortalezas, debilidades };
+            };
+
+            const getSugerencias = (nivel, debilidades) => {
+                const sugerencias = [];
+                
+                if (nivel.includes('A1') || nivel.includes('A2')) {
+                    sugerencias.push('Enfócate en construir vocabulario básico y estructuras gramaticales simples.');
+                    sugerencias.push('Practica conversaciones cotidianas básicas.');
+                    sugerencias.push('Lee textos simples en inglés (comics, libros para niños).');
+                }
+                
+                if (nivel.includes('B1') || nivel.includes('B2')) {
+                    sugerencias.push('Expande tu vocabulario con temas específicos.');
+                    sugerencias.push('Practica writing con ensayos cortos.');
+                    sugerencias.push('Ve películas y series en inglés con subtítulos.');
+                }
+                
+                if (nivel.includes('C1')) {
+                    sugerencias.push('Practica inglés académico y profesional.');
+                    sugerencias.push('Lee literatura y artículos técnicos en inglés.');
+                    sugerencias.push('Participa en debates y presentaciones en inglés.');
+                }
+
+                debilidades.forEach(debilidad => {
+                    if (debilidad.includes('Grammar')) {
+                        sugerencias.push('Refuerza tiempos verbales y estructuras gramaticales con ejercicios específicos.');
+                    }
+                    if (debilidad.includes('Vocabulary')) {
+                        sugerencias.push('Amplía tu vocabulario con flashcards y aplicaciones como Anki o Quizlet.');
+                    }
+                    if (debilidad.includes('Listening')) {
+                        sugerencias.push('Escucha podcasts y audiolibros en inglés diariamente.');
+                    }
+                });
+
+                return sugerencias;
+            };
+
+            const enviarCorreoResultados = async () => {
+                const score = calculateScore();
+                const nivel = getNivel(score.percentage);
+                const { fortalezas, debilidades } = getFortalezasDebilidades();
+                const sugerencias = getSugerencias(nivel, debilidades);
+
+                try {
+                    const templateParams = {
+                        nombre: userInfo.nombre,
+                        telefono: userInfo.telefono,
+                        correo: userInfo.correo,
+                        edad: userInfo.edad,
+                        fecha: new Date().toLocaleDateString('es-MX', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        }),
+                        porcentaje: score.percentage,
+                        correctas: score.correctAnswers,
+                        total: score.totalQuestions,
+                        nivel: nivel,
+                        fortalezas: fortalezas.length > 0 ? fortalezas.join('\n') : 'Necesita reforzar todas las áreas',
+                        debilidades: debilidades.length > 0 ? debilidades.join('\n') : 'Excelente en todas las áreas',
+                        sugerencias: sugerencias.join('\n'),
+                        grammar: `${score.secciones.Grammar?.correctas || 0}/${score.secciones.Grammar?.total || 0}`,
+                        vocabulary: `${score.secciones.Vocabulary?.correctas || 0}/${score.secciones.Vocabulary?.total || 0}`,
+                        listening: `${score.secciones.Listening?.correctas || 0}/${score.secciones.Listening?.total || 0}`
+                    };
+
+                    await emailjs.send(
+                        'service_m9r5pkb',
+                        'template_f1mo2ki',
+                        templateParams
+                    );
+                    console.log('✅ Correo de resultados enviado exitosamente');
+                } catch (error) {
+                    console.error('❌ Error al enviar correo de resultados:', error);
+                }
+            };
+
+            const handleFinishExam = async () => {
+                setIsLoadingResults(true);
+                await enviarCorreoResultados();
+                setTimeout(() => {
+                    setIsLoadingResults(false);
+                    setShowResults(true);
+                    setCurrentSection('resultados');
+                }, 2000);
+            };
+
+            const generateResultsText = () => {
+                const score = calculateScore();
+                const nivel = getNivel(score.percentage);
+                const { fortalezas, debilidades } = getFortalezasDebilidades();
+                const sugerencias = getSugerencias(nivel, debilidades);
+                const fecha = new Date().toLocaleDateString('es-MX');
+                
+                let resultText = `======================================\n`;
+                resultText += `RESULTADOS DEL EXAMEN DE UBICACIÓN\n`;
+                resultText += `ILAEC - English language center\n`;
+                resultText += `======================================\n\n`;
+                resultText += `INFORMACIÓN DEL ESTUDIANTE:\n`;
+                resultText += `Nombre: ${userInfo.nombre}\n`;
+                resultText += `Teléfono: ${userInfo.telefono}\n`;
+                resultText += `Correo: ${userInfo.correo}\n`;
+                resultText += `Edad: ${userInfo.edad} años\n`;
+                resultText += `Fecha: ${fecha}\n\n`;
+                resultText += `CALIFICACIÓN FINAL:\n`;
+                resultText += `Respuestas correctas: ${score.correctAnswers} de ${score.totalQuestions}\n`;
+                resultText += `Porcentaje: ${score.percentage}%\n`;
+                resultText += `Nivel sugerido: ${nivel}\n\n`;
+                resultText += `RESULTADOS POR SECCIÓN:\n`;
+                Object.keys(score.secciones).forEach(seccion => {
+                    const { correctas, total } = score.secciones[seccion];
+                    resultText += `${seccion}: ${correctas}/${total} (${Math.round((correctas/total)*100)}%)\n`;
+                });
+                resultText += `\nFORTALEZAS:\n`;
+                resultText += fortalezas.length > 0 ? fortalezas.join('\n') : 'Necesita reforzar todas las áreas\n';
+                resultText += `\n\nÁREAS DE MEJORA:\n`;
+                resultText += debilidades.length > 0 ? debilidades.join('\n') : 'Excelente en todas las áreas\n';
+                resultText += `\n\nSUGERENCIAS PERSONALIZADAS:\n`;
+                resultText += sugerencias.join('\n');
+                resultText += `\n\n======================================\n`;
+                resultText += `¡Gracias por realizar el examen!\n`;
+                resultText += `ILAEC - www.ilaec.com.mx\n`;
+                resultText += `======================================`;
+                return resultText;
+            };
+
+            const handleSendWhatsApp = () => {
+                const resultsText = generateResultsText();
+                const whatsappNumber = 'phone number';
+                const encodedText = encodeURIComponent(resultsText);
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+            };
+
+            const handleDownload = () => {
+                const resultsText = generateResultsText();
+                const blob = new Blob([resultsText], { type: 'text/plain;charset=utf-8' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Resultados_ILAEC_${userInfo.nombre.replace(/\s+/g, '_')}_${new Date().toLocaleDateString('es-MX').replace(/\//g, '-')}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            };
+
+            // Pantalla de inicio
+            if (currentSection === 'inicio') {
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-4 md:p-8">
+                        <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+                            <div className="text-center mb-8">
+                                <div className="mb-4">
+                                    <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-2">ILAEC</h1>
+                                    <p className="text-sm text-gray-600 font-medium">English Language Center</p>
+                                </div>
+                                <h2 className="text-3xl font-bold text-gray-800 mb-2">Examen de Ubicación</h2>
+                                <p className="text-gray-600">English Placement Test</p>
+                            </div>
+                            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-500 p-6 mb-8 rounded-lg">
+                                <h3 className="font-bold text-blue-900 mb-3 flex items-center"><Clock className="w-5 h-5 mr-2" />Instrucciones Importantes:</h3>
+                                <ul className="text-sm text-blue-800 space-y-2">
+                                    <li className="flex items-start"><span className="mr-2">•</span><span>El examen tiene una duración de <strong>60 minutos</strong></span></li>
+                                    <li className="flex items-start"><span className="mr-2">•</span><span>Consta de <strong>50 preguntas</strong> de opción múltiple</span></li>
+                                    <li className="flex items-start"><span className="mr-2">•</span><span>Incluye preguntas con <strong>audio</strong> (máximo 2 reproducciones)</span></li>
+                                    <li className="flex items-start"><span className="mr-2">•</span><span>Al iniciar se enviará un correo con tus datos</span></li>
+                                    <li className="flex items-start"><span className="mr-2">•</span><span>Al finalizar recibirás análisis detallado con fortalezas y sugerencias</span></li>
+                                </ul>
+                            </div>
+                            <div className="space-y-5">
+                                <div><label className="block text-sm font-semibold text-gray-700 mb-2">Nombre completo *</label><input type="text" value={userInfo.nombre} onChange={(e) => setUserInfo({...userInfo, nombre: e.target.value})} className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Juan Pérez González" /></div>
+                                <div><label className="block text-sm font-semibold text-gray-700 mb-2">Número de teléfono *</label><input type="tel" value={userInfo.telefono} onChange={(e) => setUserInfo({...userInfo, telefono: e.target.value})} className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="3121234567" /></div>
+                                <div><label className="block text-sm font-semibold text-gray-700 mb-2">Correo electrónico *</label><input type="email" value={userInfo.correo} onChange={(e) => setUserInfo({...userInfo, correo: e.target.value})} className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="correo@ejemplo.com" /></div>
+                                <div><label className="block text-sm font-semibold text-gray-700 mb-2">Edad *</label><input type="number" value={userInfo.edad} onChange={(e) => setUserInfo({...userInfo, edad: e.target.value})} className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="18" min="1" max="120" /></div>
+                            </div>
+                            <button onClick={handleStartExam} disabled={isSendingEmail} className="w-full mt-8 bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-lg font-bold text-lg hover:from-blue-700 hover:to-indigo-700 transition duration-300 shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                                {isSendingEmail ? 'Enviando datos...' : 'Iniciar Examen'}
+                            </button>
+                            <p className="text-center text-sm text-gray-500 mt-4">* Todos los campos son obligatorios</p>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Pantalla de carga mientras se envían resultados
+            if (isLoadingResults) {
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 flex items-center justify-center p-4">
+                        <div className="bg-white rounded-2xl shadow-2xl p-12 text-center max-w-md">
+                            <Loader2 className="w-20 h-20 text-blue-600 mx-auto mb-6" />
+                            <h2 className="text-3xl font-bold text-gray-800 mb-3">Procesando resultados...</h2>
+                            <p className="text-gray-600 text-lg">Enviando tu análisis detallado por correo</p>
+                            <div className="mt-6 flex justify-center space-x-2">
+                                <div className="w-3 h-3 bg-blue-600 rounded-full animate-bounce" style={{animationDelay: '0s'}}></div>
+                                <div className="w-3 h-3 bg-indigo-600 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                                <div className="w-3 h-3 bg-purple-600 rounded-full animate-bounce" style={{animationDelay: '0.4s'}}></div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Pantalla de resultados finales
+            if (currentSection === 'resultados') {
+                const score = calculateScore();
+                const nivel = getNivel(score.percentage);
+                const { fortalezas, debilidades } = getFortalezasDebilidades();
+                const sugerencias = getSugerencias(nivel, debilidades);
+
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-4 md:p-8">
+                        <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl p-8 md:p-12">
+                            <div className="text-center mb-8">
+                                <CheckCircle className="w-24 h-24 text-green-500 mx-auto mb-4" />
+                                <h1 className="text-4xl font-bold text-gray-800 mb-2">¡Examen Completado!</h1>
+                                <p className="text-gray-600 text-lg">Resultados enviados a tu correo</p>
+                            </div>
+
+                            <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white rounded-xl p-8 mb-8 shadow-lg">
+                                <div className="text-center">
+                                    <p className="text-xl mb-3 font-medium">Tu calificación</p>
+                                    <p className="text-6xl font-bold mb-3">{score.percentage}%</p>
+                                    <p className="text-2xl font-medium">{score.correctAnswers} de {score.totalQuestions} correctas</p>
+                                </div>
+                            </div>
+
+                            <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-l-4 border-green-500 p-6 mb-8 rounded-lg">
+                                <div className="flex items-center gap-3 mb-2">
+                                    <Award className="w-8 h-8 text-green-700" />
+                                    <h3 className="font-bold text-green-900 text-xl">Nivel Sugerido:</h3>
+                                </div>
+                                <p className="text-3xl font-bold text-green-700">{nivel}</p>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 gap-6 mb-8">
+                                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                                    <h3 className="font-bold text-gray-800 mb-4 text-lg flex items-center gap-2">
+                                        <Mail className="w-5 h-5" />
+                                        Información del Estudiante
+                                    </h3>
+                                    <div className="space-y-3">
+                                        <div><p className="text-sm text-gray-600">Nombre</p><p className="font-semibold text-gray-800">{userInfo.nombre}</p></div>
+                                        <div><p className="text-sm text-gray-600">Teléfono</p><p className="font-semibold text-gray-800">{userInfo.telefono}</p></div>
+                                        <div><p className="text-sm text-gray-600">Correo</p><p className="font-semibold text-gray-800">{userInfo.correo}</p></div>
+                                        <div><p className="text-sm text-gray-600">Edad</p><p className="font-semibold text-gray-800">{userInfo.edad} años</p></div>
+                                        <div><p className="text-sm text-gray-600">Fecha</p><p className="font-semibold text-gray-800">{new Date().toLocaleDateString('es-MX')}</p></div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                                    <h3 className="font-bold text-gray-800 mb-4 text-lg">Desglose por Sección</h3>
+                                    <div className="space-y-3">
+                                        {Object.keys(score.secciones).map(seccion => {
+                                            const { correctas, total } = score.secciones[seccion];
+                                            const porcentaje = Math.round((correctas / total) * 100);
+                                            return (
+                                                <div key={seccion}>
+                                                    <div className="flex justify-between mb-1">
+                                                        <span className="text-sm font-medium text-gray-700">{seccion}</span>
+                                                        <span className="text-sm font-bold text-gray-800">{correctas}/{total}</span>
+                                                    </div>
+                                                    <div className="w-full bg-gray-200 rounded-full h-2">
+                                                        <div className={`h-2 rounded-full transition-all duration-500 ${porcentaje >= 70 ? 'bg-green-500' : porcentaje >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`} style={{width: `${porcentaje}%`}}></div>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 gap-6 mb-8">
+                                <div className="bg-green-50 rounded-xl p-6 border-l-4 border-green-500">
+                                    <div className="flex items-center gap-2 mb-4">
+                                        <TrendingUp className="w-6 h-6 text-green-700" />
+                                        <h3 className="font-bold text-green-900 text-lg">Fortalezas</h3>
+                                    </div>
+                                    {fortalezas.length > 0 ? (
+                                        <ul className="space-y-2">
+                                            {fortalezas.map((fortaleza, index) => (
+                                                <li key={index} className="text-green-800 flex items-start">
+                                                    <span className="mr-2">✓</span>
+                                                    <span>{fortaleza}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <p className="text-green-700">Necesitas reforzar todas las áreas</p>
+                                    )}
+                                </div>
+
+                                <div className="bg-orange-50 rounded-xl p-6 border-l-4 border-orange-500">
+                                    <div className="flex items-center gap-2 mb-4">
+                                        <TrendingDown className="w-6 h-6 text-orange-700" />
+                                        <h3 className="font-bold text-orange-900 text-lg">Áreas de Mejora</h3>
+                                    </div>
+                                    {debilidades.length > 0 ? (
+                                        <ul className="space-y-2">
+                                            {debilidades.map((debilidad, index) => (
+                                                <li key={index} className="text-orange-800 flex items-start">
+                                                    <AlertCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0" />
+                                                    <span>{debilidad}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <p className="text-orange-700">¡Excelente en todas las áreas!</p>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="bg-blue-50 rounded-xl p-6 border-l-4 border-blue-500 mb-8">
+                                <div className="flex items-center gap-2 mb-4">
+                                    <Lightbulb className="w-6 h-6 text-blue-700" />
+                                    <h3 className="font-bold text-blue-900 text-lg">Sugerencias Personalizadas</h3>
+                                </div>
+                                <ul className="space-y-2">
+                                    {sugerencias.map((sugerencia, index) => (
+                                        <li key={index} className="text-blue-800 flex items-start">
+                                            <span className="text-blue-600 mr-2 font-bold">{index + 1}.</span>
+                                            <span>{sugerencia}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div className="border-t-2 border-gray-200 pt-8">
+                                <h3 className="font-bold text-gray-800 mb-6 text-center text-xl">Enviar Resultados:</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <button onClick={handleSendWhatsApp} className="flex flex-col items-center justify-center gap-3 bg-gradient-to-r from-green-500 to-green-600 text-white py-6 px-4 rounded-xl font-bold hover:from-green-600 hover:to-green-700 transition duration-300 shadow-lg transform hover:scale-105">
+                                        <Send className="w-8 h-8" />
+                                        <span className="text-center">WhatsApp<br />ILAEC</span>
+                                    </button>
+        
+                                    <button onClick={handleDownload} className="flex flex-col items-center justify-center gap-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-6 px-4 rounded-xl font-bold hover:from-indigo-600 hover:to-purple-700 transition duration-300 shadow-lg transform hover:scale-105">
+                                        <Download className="w-8 h-8" />
+                                        <span className="text-center">Guardar en<br />mi Equipo</span>
+                                    </button>
+                                </div>
+                                <p className="text-center text-sm text-gray-600 mt-6">
+                                    ✅ Ya enviamos tus resultados completos a ILAEC para su mayor evaluacion
+                                </p>
+                            </div>
+
+                            <div className="mt-8 text-center bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-xl">
+                                <h4 className="font-bold text-gray-800 mb-2">¿Listo para mejorar tu inglés?</h4>
+                                <p className="text-gray-600 mb-4">Contacta a ILAEC para conocer nuestros cursos personalizados</p>
+                                <p className="text-sm text-gray-500">📧 tchr.email.com | 📱 +52-phone number</p>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Pantalla principal del examen
+            const pregunta = preguntas[currentQuestion];
+            const progress = ((currentQuestion + 1) / preguntas.length) * 100;
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-4">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="bg-white rounded-xl shadow-xl p-4 md:p-6 mb-6">
+                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+                                <div>
+                                    <h2 className="text-2xl font-bold text-gray-800">ILAEC - Examen de Ubicación</h2>
+                                    <p className="text-gray-600">Pregunta {currentQuestion + 1} de {preguntas.length}</p>
+                                </div>
+                                <div className="flex items-center gap-3 bg-red-50 px-5 py-3 rounded-lg border-2 border-red-200">
+                                    <Clock className="w-6 h-6 text-red-600" />
+                                    <div className="text-center">
+                                        <p className="text-xs text-red-600 font-medium">TIEMPO RESTANTE</p>
+                                        <span className="font-mono text-2xl font-bold text-red-600">{formatTime(timeLeft)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div className="flex justify-between text-sm text-gray-600 mb-2">
+                                    <span>Progreso</span>
+                                    <span>{Math.round(progress)}%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                                    <div className="bg-gradient-to-r from-blue-600 to-indigo-600 h-3 rounded-full transition-all duration-500 shadow-md" style={{width: `${progress}%`}} />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-xl shadow-xl p-6 md:p-8 mb-6">
+                            {pregunta.tipo === 'audio' && (
+                                <div className="mb-8">
+                                    <div className="bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-purple-500 p-4 rounded-lg mb-6">
+                                        <p className="font-semibold text-purple-900 flex items-center gap-2">
+                                            <Volume2 className="w-5 h-5" />
+                                            {pregunta.instruccion}
+                                        </p>
+                                    </div>
+                                    <AudioPlayer
+                                        src={pregunta.audioUrl}
+                                        plays={audioPlays[pregunta.id] || 0}
+                                        maxPlays={2}
+                                        onPlay={() => setAudioPlays(prev => ({
+                                            ...prev,
+                                            [pregunta.id]: (prev[pregunta.id] || 0) + 1
+                                        }))}
+                                    />
+                                </div>
+                            )}
+
+                            <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-6 leading-relaxed whitespace-pre-line">
+                                {pregunta.pregunta}
+                            </h3>
+
+                            <div className="space-y-3">
+                                {pregunta.opciones.map((opcion, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => handleAnswer(pregunta.id, index)}
+                                        className={`w-full text-left p-4 md:p-5 rounded-xl border-2 transition duration-300 transform ${
+                                            answers[pregunta.id] === index 
+                                                ? 'border-indigo-600 bg-indigo-50 shadow-lg scale-102' 
+                                                : 'border-gray-200 hover:border-indigo-300 hover:bg-gray-50 hover:shadow-md'
+                                        }`}
+                                    >
+                                        <div className="flex items-center">
+                                            <div className={`w-7 h-7 rounded-full border-2 flex items-center justify-center mr-4 flex-shrink-0 transition ${
+                                                answers[pregunta.id] === index ? 'border-indigo-600 bg-indigo-600' : 'border-gray-300'
+                                            }`}>
+                                                {answers[pregunta.id] === index && <div className="w-3 h-3 bg-white rounded-full" />}
+                                            </div>
+                                            <span className="text-gray-800 text-base md:text-lg">{opcion}</span>
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="flex justify-between items-center gap-4">
+                            <button
+                                onClick={handlePrevious}
+                                disabled={currentQuestion === 0}
+                                className="px-6 md:px-8 py-3 md:py-4 bg-white text-gray-700 rounded-xl font-bold hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition duration-300 shadow-lg border-2 border-gray-200"
+                            >
+                                ← Anterior
+                            </button>
+
+                            <div className="text-center">
+                                <p className="text-white text-sm mb-1">
+                                    {Object.keys(answers).length} de {preguntas.length} respondidas
+                                </p>
+                            </div>
+
+                            {currentQuestion === preguntas.length - 1 ? (
+                                <button
+                                    onClick={handleFinishExam}
+                                    className="px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-bold hover:from-green-600 hover:to-emerald-700 transition duration-300 shadow-xl transform hover:scale-105"> Finalizar ✓</button>
+                            ) : (
+                                <button
+                                    onClick={handleNext}
+                                    className="px-6 md:px-8 py-3 md:py-4 bg-white text-indigo-700 rounded-xl font-bold hover:bg-indigo-50 transition duration-300 shadow-lg border-2 border-indigo-200">Siguiente → </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ExamenUbicacion />);
+    </script>
+</body>
+</html>
