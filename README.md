@@ -1,26 +1,77 @@
 # English Learning Platform with AI
 
-Educational platform for English learning and automated evaluation.
+An interactive English learning platform powered by AI, designed to help students improve their language skills through automated evaluations, conversational practice, and multimedia learning tools.
+
+---
+
+## Overview
+
+This project was developed as an educational platform focused on improving English learning experiences through automation and AI-assisted interactions.
+
+The system provides tools for:
+- English practice
+- Automated assessments
+- AI-powered conversation
+- Audio-based exercises
+- Interactive educational content
+
+---
 
 ## Features
 
-- English exams
-- AI chatbot for conversation practice
-- Student management
-- Automated evaluations
-- REST API integration
+### AI Chatbot
+- Conversational English practice
+- AI-assisted responses
+- Interactive learning experience
 
-## Technologies
+### Automated Evaluations
+- Dynamic English exams
+- Automatic answer validation
+- Student performance feedback
 
-- ASP.NET Core
+### Multimedia Learning
+- Audio exercises
+- Listening comprehension activities
+- Interactive educational resources
+
+### Student Experience
+- User-friendly interface
+- Responsive design
+- Real-time interaction
+
+---
+
+## Technologies Used
+
+### Frontend
+- HTML5
+- CSS3
 - JavaScript
-- HTML/CSS
-- Vue.js
 
-## Architecture
+### AI Integration
+- Groq API
+- AI conversational workflows
 
-- Backend API
-- AI-assisted evaluation workflows
+### Additional Tools
+- JSON data handling
+- Audio resource management
+
+---
+
+## Project Structure
+
+```bash
+english-learning-platform-ai/
+│
+├── public/
+├── audio/
+├── images/
+├── src/
+├── app.jsx
+├── package.json
+├── package-lock.json
+├── README.md
+└── .gitignore
 
 ## Screenshots
 
