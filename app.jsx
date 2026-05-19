@@ -436,7 +436,7 @@ Remember:
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer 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'
+          'Authorization': 'YOUR_GROQ_API_KEY'
         },
         body: JSON.stringify({
           model: 'llama-3.3-70b-versatile',
